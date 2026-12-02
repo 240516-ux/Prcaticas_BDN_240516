@@ -1,0 +1,19 @@
+# Secretos y archivos privados locales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.pyc
+
+# Respaldos completos propios, conservados localmente
+/Practica02/backups/
+/Practica03/backups/
+/Practica_PostgreSQL/respaldos/
+
+# Original historico con credenciales literales, conservado localmente
+/Practica02/scripts/remote_users_privileges_creation.sql
+
+# Archivos de trabajo personal
+continuar_practica03_20261020.sql
