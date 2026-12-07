@@ -8,6 +8,10 @@ Ingeniería en Tecnologías de la Información e Innovación Digital
 
 **Periodo** · Septiembre a diciembre de 2026
 
+## Línea del tiempo · Congreso NEXT 2026
+
+[Abrir el archivo interactivo de Archify](.archify/timeline-congreso-next-20261207-170612/congreso-next.html) · 23 actividades ordenadas por fecha y hora, con ponentes y sedes. Descarga el HTML y ábrelo en tu navegador para interactuar. La sesión del jueves a las 11:00 conserva la indicación de información recortada en las capturas.
+
 ## Prácticas
 
 | Núm. | Práctica | Actividad | Potenciador | Estado |
