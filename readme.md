@@ -10,11 +10,11 @@ Ingeniería en Tecnologías de la Información e Innovación Digital
 
 ## Línea del tiempo · Congreso NEXT 2026
 
-[Abrir la línea del tiempo y los ponentes](CongresoNEXT/index.html) · 23 actividades ordenadas por fecha y hora, con fotos de los ponentes, una descripción breve de cada tema y 32 imágenes de evidencia organizadas por conferencia, taller o tema.
+[Abrir la línea del tiempo y los ponentes](CongresoNEXT/index.html) · Diseño verde oscuro inspirado en el diccionario de datos, buscador de temas y ponentes, y 23 actividades ordenadas por fecha y hora, con fotos de los ponentes, una descripción breve de cada tema y 32 imágenes de evidencia organizadas por conferencia, taller o tema.
 
 [Lunes 23](CongresoNEXT/index.html#dia-23) · [Miércoles 25](CongresoNEXT/index.html#dia-25) · [Jueves 26](CongresoNEXT/index.html#dia-26) · [Viernes 27](CongresoNEXT/index.html#dia-27).
 
-[Línea del tiempo de Archify a pantalla completa](.archify/timeline-congreso-next-20261207-170612/congreso-next.html). Conserva las carpetas del repositorio y abre `CongresoNEXT/index.html` en el navegador. Las evidencias se despliegan dentro de cada actividad y se pueden abrir en tamaño completo. Las imágenes sin sesión confirmada están en una sección separada. Los talleres sin retrato identificado y la sesión recortada del jueves a las 11:00 se indican sin inventar información.
+[Línea del tiempo de Archify a pantalla completa](.archify/timeline-congreso-next-20261207-170612/congreso-next.html). Conserva las carpetas del repositorio y abre `CongresoNEXT/index.html` en el navegador. Incluye borradores editables de conclusiones personales, puntos de interés y retos en las actividades respaldadas por apuntes o evidencia identificada. Deben revisarse para reflejar la experiencia del estudiante; las actividades del programa no equivalen a asistencia comprobada. Las evidencias se despliegan dentro de cada actividad y se pueden abrir en tamaño completo. Las imágenes sin sesión confirmada están en una sección separada. Los talleres sin retrato identificado y la sesión recortada del jueves a las 11:00 se indican sin inventar información.
 
 ## Prácticas
 
