@@ -1,0 +1,226 @@
+[
+  {
+    "archivo": "evidencias/apunte-01.png",
+    "origen": "codex-clipboard-31e79c06-1f0d-4b32-a126-17f9edccc47d.png",
+    "grupo": "actividad-01",
+    "descripcion": "Apunte 1: PLN y minería de texto",
+    "sha256": "3958512e15f323b4f547095c392d73bc82cdce71abda6ecf8b37b85e42f366d9"
+  },
+  {
+    "archivo": "evidencias/apunte-02.png",
+    "origen": "codex-clipboard-3d8c4e13-8ec3-4904-84b7-677ee4190629.png",
+    "grupo": "actividad-01",
+    "descripcion": "Apunte 2: PLN y minería de texto",
+    "sha256": "c384bb5350726bb4bdb29a74d2ef78422da00a358208425e3578bb37e3e940ff"
+  },
+  {
+    "archivo": "evidencias/apunte-03.png",
+    "origen": "codex-clipboard-0fe993d6-d0c9-44a6-9b50-229079ddc467.png",
+    "grupo": "actividad-01",
+    "descripcion": "Apunte 3: PLN y minería de texto",
+    "sha256": "e891f4f56e26a8fcab434e3f4e071aa043dab2f220e0ddf56ce190c3b5c78ffb"
+  },
+  {
+    "archivo": "evidencias/apunte-04.png",
+    "origen": "codex-clipboard-7d45d421-ffa6-4ad6-935d-74ebeb2a3dd9.png",
+    "grupo": "actividad-02",
+    "descripcion": "Apunte 4: IA responsable, sesgos y transparencia",
+    "sha256": "7f3b6f9a8fc2d6d1d017e456ad636ccb3671390fcd7fdb959a0859d5eeef7083"
+  },
+  {
+    "archivo": "evidencias/apunte-05.png",
+    "origen": "codex-clipboard-b4bf5d3a-68ef-4d62-9b7e-63e7621e4f07.png",
+    "grupo": "actividad-02",
+    "descripcion": "Apunte 5: IA responsable, sesgos y transparencia",
+    "sha256": "d9c703a59ad47bf9fc571ac982c462894802e74396ed367959330e9aa1c97b27"
+  },
+  {
+    "archivo": "evidencias/apunte-06.png",
+    "origen": "codex-clipboard-8a8fe896-5270-4862-a7fe-e983901f5e6e.png",
+    "grupo": "actividad-02",
+    "descripcion": "Apunte 6: IA responsable, sesgos y transparencia",
+    "sha256": "8baac641895ba21df7e0e40c06f9dec1250e09908d15fbe8c8e0bcd7ffbfe23c"
+  },
+  {
+    "archivo": "evidencias/apunte-07.png",
+    "origen": "codex-clipboard-7ed96b70-afd9-43fb-814b-575198a938fb.png",
+    "grupo": "actividad-02",
+    "descripcion": "Apunte 7: IA responsable, sesgos y transparencia",
+    "sha256": "c5a8e9c2739773005c01a0edcaacc818c54ba3183aab04f21a972fac7a071b3a"
+  },
+  {
+    "archivo": "evidencias/apunte-08.png",
+    "origen": "codex-clipboard-9ef0e213-be18-4da2-8c59-f0d4e4b4ebe4.png",
+    "grupo": "actividad-03",
+    "descripcion": "Apunte 8: LLMs, agentes y contexto",
+    "sha256": "a00ddd26c9d22e1a4db43c561b8c6d4b9bce0d884115dc179a69399c2877cda5"
+  },
+  {
+    "archivo": "evidencias/apunte-09.png",
+    "origen": "codex-clipboard-86e9c5f0-74ac-47f5-87eb-838e4453b1ba.png",
+    "grupo": "actividad-03",
+    "descripcion": "Apunte 9: LLMs, agentes y contexto",
+    "sha256": "bab3cfa67267262f097caa70c782019a20a260a54d81bdb2c34a73f2ea6cf000"
+  },
+  {
+    "archivo": "evidencias/apunte-10.png",
+    "origen": "codex-clipboard-7aecbb42-ee2d-45f7-adbe-4dedd2bbadaf.png",
+    "grupo": "actividad-03",
+    "descripcion": "Apunte 10: LLMs, agentes y contexto",
+    "sha256": "b16b3dcf0db7fdac4cb5fb4cec9714bf8a780216775518fd7abd0f88426360dd"
+  },
+  {
+    "archivo": "evidencias/apunte-11.png",
+    "origen": "codex-clipboard-e48612d1-44c9-4bed-a151-b8686cf72195.png",
+    "grupo": "actividad-03",
+    "descripcion": "Apunte 11: LLMs, agentes y contexto",
+    "sha256": "f8f808eeea3b7866064f409456bb0eb07364abbd3bb183ec8bd9096f8760615e"
+  },
+  {
+    "archivo": "evidencias/apunte-12.png",
+    "origen": "codex-clipboard-b80c144f-8bb6-4695-9be0-1ca83b0b2163.png",
+    "grupo": "actividad-03",
+    "descripcion": "Apunte 12: LLMs, agentes y contexto",
+    "sha256": "194708dff8999dc2061e11b523c6f70ddcf209998c4231d82a414d2e932fc6a9"
+  },
+  {
+    "archivo": "evidencias/apunte-13.png",
+    "origen": "codex-clipboard-ea51fcac-359b-49e1-9a52-24571fd81ed4.png",
+    "grupo": "actividad-03",
+    "descripcion": "Apunte 13: LLMs, agentes y contexto",
+    "sha256": "04234d458d132d3b74eecbb42c31e77d4236d4629ea4a5fccdcc6b902cffb78c"
+  },
+  {
+    "archivo": "evidencias/foto-01.png",
+    "origen": "codex-clipboard-117e6d8b-ebc9-4e75-b33a-ae0a30188016.png",
+    "grupo": "general-27",
+    "descripcion": "Último día: conferencia en la cancha techada (viernes 27)",
+    "sha256": "f4b64447d5135a8f15176706e6330442ef5de16a5d20188568681b41aea65752"
+  },
+  {
+    "archivo": "evidencias/foto-02.png",
+    "origen": "codex-clipboard-6a79aa5c-c968-46c6-a65b-68131a4ac1c5.png",
+    "grupo": "general",
+    "descripcion": "Vista general del congreso; fecha sin confirmar",
+    "sha256": "4b923a29820d8ca3912b3197cc9929531bfd1b99a4eaad497f4042b3cb549951"
+  },
+  {
+    "archivo": "evidencias/foto-03.png",
+    "origen": "codex-clipboard-1df22fcf-e232-4b38-a46f-36ed320adf28.png",
+    "grupo": "actividad-15",
+    "descripcion": "Taller de LLMs del jueves: modelos para programar en Python",
+    "sha256": "2a52a7d33127566b88e595de8b575521e9828e78c60c0baccbebd8f4de1c3d36"
+  },
+  {
+    "archivo": "evidencias/foto-04.png",
+    "origen": "codex-clipboard-117096de-e68b-4933-ae3b-621d687bbfe3.png",
+    "grupo": "actividad-11",
+    "descripcion": "Sergio Cruz: trayectoria en seguridad informática",
+    "sha256": "ac526967996b78ca15b110ceef8c12ab551f188b1def6abcef8cdf73dad30c93"
+  },
+  {
+    "archivo": "evidencias/foto-05.png",
+    "origen": "codex-clipboard-8d97525c-8207-4cc8-a555-f4af524b0ab5.png",
+    "grupo": "general-ia",
+    "descripcion": "Eventos de IA en México",
+    "sha256": "0d4c4873a9b1eda49145e4bddcaa0e6eb69ce51b19f35a71b4c389df27f35755"
+  },
+  {
+    "archivo": "evidencias/foto-06.png",
+    "origen": "codex-clipboard-02db0909-5e81-486a-9688-4ddb712c822f.png",
+    "grupo": "general-ia",
+    "descripcion": "Generar, interpretar y actuar con IA",
+    "sha256": "0d5f447ba302c4b3ece5b97988f264430958174217edc8d9b0e5991692039230"
+  },
+  {
+    "archivo": "evidencias/foto-07.png",
+    "origen": "codex-clipboard-e8ca5de9-da26-4d1c-896b-69bcd984a704.png",
+    "grupo": "general-ia",
+    "descripcion": "Alcances de la IA",
+    "sha256": "1ab6106446fbe8e5d423c22f360dccac4de386e4a764c73bdd36837c34aaca54"
+  },
+  {
+    "archivo": "evidencias/foto-08.png",
+    "origen": "codex-clipboard-0dcaa4ce-5737-45da-a292-73a07bedbf01.png",
+    "grupo": "general-ia",
+    "descripcion": "Limitaciones de la IA",
+    "sha256": "c32de42fcb5e4707eebefe8530fd8535da7b5f794866feae3054a5700392d48e"
+  },
+  {
+    "archivo": "evidencias/foto-09.png",
+    "origen": "codex-clipboard-ec1861b0-4fc0-4cb1-ac8d-c7719502ef16.png",
+    "grupo": "general-ia",
+    "descripcion": "Definición de inteligencia artificial",
+    "sha256": "9ff4d140bba8fb9a031b059888d7345a630133bcbc0a28ef7bb97dbccb5e3c46"
+  },
+  {
+    "archivo": "evidencias/foto-10.png",
+    "origen": "codex-clipboard-058426b9-a4a9-4736-8420-cc20f724d062.png",
+    "grupo": "actividad-04",
+    "descripcion": "Ingeniería social: tácticas de suplantación",
+    "sha256": "b45b150b49863f0ef1070c412f24d14794199079e02d5f0a5ae75e4a0a75d6b3"
+  },
+  {
+    "archivo": "evidencias/foto-11.png",
+    "origen": "codex-clipboard-6d43307e-1fd0-4a9f-b387-26d9c5bd5a55.png",
+    "grupo": "actividad-04",
+    "descripcion": "Fraude digital en México",
+    "sha256": "c3963fd0e9f756f460f9f39a9ff1f2d93fd9342ad363e57731d83b2ff309588e"
+  },
+  {
+    "archivo": "evidencias/foto-12.png",
+    "origen": "codex-clipboard-77042936-2c5d-4504-ae9c-fdc3a41d3f45.png",
+    "grupo": "actividad-04",
+    "descripcion": "El factor humano en ciberseguridad",
+    "sha256": "7833392d6b6b947c640eb84216d8aaa0b8bd12e2ff5e65151c55e4c862caf740"
+  },
+  {
+    "archivo": "evidencias/foto-13.png",
+    "origen": "codex-clipboard-c01c4a51-c14f-4cbb-b195-b3144d37673a.png",
+    "grupo": "actividad-04",
+    "descripcion": "Ingeniería social: manipulación de personas",
+    "sha256": "8b4fb3d76a26bf4678418b44576207ac8927ca1b1c32bb08636a6edfa5c8abd0"
+  },
+  {
+    "archivo": "evidencias/foto-14.png",
+    "origen": "codex-clipboard-61a7381e-9df5-431a-a34a-a4d5b5414ca0.png",
+    "grupo": "actividad-04",
+    "descripcion": "Hackeando Mentes: portada y ponente",
+    "sha256": "1e4c8087718c7aaa7750f3438a59b23f531438aac5eeb27fbdeb9c2f2c1eab0f"
+  },
+  {
+    "archivo": "evidencias/foto-15.png",
+    "origen": "codex-clipboard-75a66420-9b57-4bf2-a380-b889ff045909.png",
+    "grupo": "actividad-03",
+    "descripcion": "Erika Vilches durante la conferencia",
+    "sha256": "b3f2a7581a93d0ee33ac6249c6657f1cfb585f2eb12d1cdefc1f969ed11512c9"
+  },
+  {
+    "archivo": "evidencias/foto-16.png",
+    "origen": "codex-clipboard-56b8acb1-d192-4c64-8cdf-f9fc0fea8352.png",
+    "grupo": "actividad-03",
+    "descripcion": "Erika Vilches: plan de aprendizaje",
+    "sha256": "c80784a391041cf2ae1036a67e8e6104c1fbd2e75c6d4d4f79046c60f39ec2f5"
+  },
+  {
+    "archivo": "evidencias/foto-17.png",
+    "origen": "codex-clipboard-3afa1327-10b4-4501-9593-375d056f9e16.png",
+    "grupo": "actividad-03",
+    "descripcion": "Erika Vilches: costos por token mostrados en la sesión",
+    "sha256": "e409c5864daa657fd805cb2b6ecbcaf981fb9aecaea10e7b6901db8416fbf5f3"
+  },
+  {
+    "archivo": "evidencias/foto-18.png",
+    "origen": "codex-clipboard-73c3ec6f-5fab-414f-baeb-48c7ca009f25.png",
+    "grupo": "actividad-03",
+    "descripcion": "Erika Vilches: tres niveles de contexto",
+    "sha256": "6ed413700c6f96e21bb9d9b67903268d812c077f7fd83450a1d8ced804897124"
+  },
+  {
+    "archivo": "evidencias/foto-19.png",
+    "origen": "codex-clipboard-9e78a314-3ccf-4bd2-a757-656dddd1d0dd.png",
+    "grupo": "actividad-03",
+    "descripcion": "Erika Vilches: continuidad del trabajo entre agentes",
+    "sha256": "b90dc18459b751aa753081a7b6116efbe25181c046306afef659d4933cf844b7"
+  }
+]
