@@ -1,4 +1,5 @@
 # Secretos y archivos privados locales
+# Entregas: nunca publicar secretos ni respaldos privados.
 .env
 .env.*
 !.env.example
@@ -17,3 +18,18 @@ __pycache__/
 
 # Archivos de trabajo personal
 continuar_practica03_20261020.sql
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.pgpass
+.my.cnf
+.mylogin.cnf
+credentials*.json
+**/backups/
+**/respaldos/
+**/Respaldos/
+**/evidencias/originales/
+**/evidencias/privadas/
+**/docs/.revision/
+*.tmp
