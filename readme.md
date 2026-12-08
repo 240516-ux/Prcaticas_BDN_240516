@@ -27,3 +27,13 @@ Ingeniería en Tecnologías de la Información e Innovación Digital
 ## Diccionario de datos
 
 [Abrir el diccionario de datos de `bd_test`](https://240516-ux.github.io/Prcaticas_BDN_240516/diccionario_datos.html)
+
+## Manual de bases de datos en la nube
+
+[Manual y evidencias](Practica_PostgreSQL/README.md) · [Reporte de entrega](Practica_PostgreSQL/docs/Reporte_Unidad1_240516.pdf) · [Índice de documentación](Practica_PostgreSQL/docs/README.md).
+
+## Documentación de la práctica 03
+
+[Diccionario documentado](docs/diccionario_datos.md) · [Diagrama de relaciones](docs/diagramas/bd_test.html) · [Rutinas y auditoría](docs/diagramas/TRIGGERS_bd_test.md).
+
+La integración en `main` reúne las versiones de entrega del manual, la documentación confirmada de la práctica 03 y la línea del tiempo. Los cambios pendientes en las carpetas de trabajo se conservan por separado. La práctica 04 continúa en su rama de trabajo.
