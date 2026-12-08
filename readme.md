@@ -10,7 +10,11 @@ Ingeniería en Tecnologías de la Información e Innovación Digital
 
 ## Línea del tiempo · Congreso NEXT 2026
 
-[Abrir el archivo interactivo de Archify](.archify/timeline-congreso-next-20261207-170612/congreso-next.html) · 23 actividades ordenadas por fecha y hora, con ponentes y sedes. Descarga el HTML y ábrelo en tu navegador para interactuar. La sesión del jueves a las 11:00 conserva la indicación de información recortada en las capturas.
+[Abrir la línea del tiempo y los ponentes](CongresoNEXT/index.html) · 23 actividades ordenadas por fecha y hora, con fotos de los ponentes, una descripción breve de cada tema y 32 imágenes de evidencia organizadas por conferencia, taller o tema.
+
+[Lunes 23](CongresoNEXT/index.html#dia-23) · [Miércoles 25](CongresoNEXT/index.html#dia-25) · [Jueves 26](CongresoNEXT/index.html#dia-26) · [Viernes 27](CongresoNEXT/index.html#dia-27).
+
+[Línea del tiempo de Archify a pantalla completa](.archify/timeline-congreso-next-20261207-170612/congreso-next.html). Conserva las carpetas del repositorio y abre `CongresoNEXT/index.html` en el navegador. Las evidencias se despliegan dentro de cada actividad y se pueden abrir en tamaño completo. Las imágenes sin sesión confirmada están en una sección separada. Los talleres sin retrato identificado y la sesión recortada del jueves a las 11:00 se indican sin inventar información.
 
 ## Prácticas
 

@@ -119,7 +119,7 @@
       "id": "actividad-01",
       "at": "2026-11-23T09:00:00-06:00",
       "title": "De las Palabras a la Inteligencia Artificial: PLN en Español",
-      "detail": "Ponente: Dr. Víctor Giovanni Morales Trujillo. Lugar: Conferencia virtual.",
+      "detail": "Ponente: Dr. Víctor Giovanni Morales Trujillo. Lugar: Conferencia virtual. Resumen: Procesamiento del lenguaje natural en español: tipos de datos, tokenización, corpus, recursos lingüísticos y minería de texto.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -127,7 +127,7 @@
       "id": "actividad-02",
       "at": "2026-11-23T10:00:00-06:00",
       "title": "Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa",
-      "detail": "Ponente: Dra. Yenny Villuendas-Rey. Lugar: Conferencia virtual.",
+      "detail": "Ponente: Dra. Yenny Villuendas-Rey. Lugar: Conferencia virtual. Resumen: IA responsable durante todo su ciclo de vida: sesgos, evaluación por grupos, transparencia y representación equitativa en decisiones de alto impacto.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -135,7 +135,7 @@
       "id": "actividad-03",
       "at": "2026-11-23T11:00:00-06:00",
       "title": "No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás",
-      "detail": "Ponente: Mtra. Erika Vilches González. Lugar: Conferencia virtual.",
+      "detail": "Ponente: Mtra. Erika Vilches González. Lugar: Conferencia virtual. Resumen: Cómo trabajar con LLMs y agentes: preparación profesional, prompts claros, contexto, memoria externa y revisión humana de los resultados.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -143,7 +143,7 @@
       "id": "actividad-04",
       "at": "2026-11-23T13:00:00-06:00",
       "title": "Hackeando Mentes: La ingeniería Social y su impacto en México",
-      "detail": "Ponente: MGTI Ricardo Luis Ignacio Sánchez. Lugar: Conferencia virtual.",
+      "detail": "Ponente: MGTI Ricardo Luis Ignacio Sánchez. Lugar: Conferencia virtual. Resumen: Ingeniería social y engaños digitales: phishing, smishing, vishing y otras tácticas que buscan aprovechar la confianza de las personas.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -151,7 +151,7 @@
       "id": "actividad-05",
       "at": "2026-11-23T14:00:00-06:00",
       "title": "Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable",
-      "detail": "Ponente: Dr. Héctor Manuel Pérez Urbina. Lugar: Conferencia virtual.",
+      "detail": "Ponente: Dr. Héctor Manuel Pérez Urbina. Lugar: Conferencia virtual. Resumen: Sesión de preguntas a un ex-Googler y emprendedor sobre inteligencia artificial responsable. Descripción basada en el título del programa.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -159,7 +159,7 @@
       "id": "actividad-06",
       "at": "2026-11-23T15:00:00-06:00",
       "title": "IA en entornos de desarrollo reales",
-      "detail": "Ponente: I.S.C Irving Jahir Ramírez Flores. Lugar: Conferencia virtual.",
+      "detail": "Ponente: I.S.C Irving Jahir Ramírez Flores. Lugar: Conferencia virtual. Resumen: Aplicación de la inteligencia artificial en entornos reales de desarrollo de software. Descripción basada en el título del programa.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -167,7 +167,7 @@
       "id": "actividad-07",
       "at": "2026-11-23T16:00:00-06:00",
       "title": "Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration",
-      "detail": "Ponente: Mtro. Alexander Agudelo Cárdenas. Lugar: Conferencia virtual.",
+      "detail": "Ponente: Mtro. Alexander Agudelo Cárdenas. Lugar: Conferencia virtual. Resumen: Navegación de robots móviles mediante una arquitectura multimodal que combina órdenes en lenguaje natural y aprendizaje por demostración.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -175,7 +175,7 @@
       "id": "actividad-08",
       "at": "2026-11-23T17:00:00-06:00",
       "title": "Análisis de datos para la toma de decisiones estratégicas",
-      "detail": "Ponente: Dra. Lesly Katherin Herrera Riveros. Lugar: Conferencia virtual.",
+      "detail": "Ponente: Dra. Lesly Katherin Herrera Riveros. Lugar: Conferencia virtual. Resumen: Análisis de datos como apoyo para tomar decisiones estratégicas. Descripción basada en el título del programa.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -183,7 +183,7 @@
       "id": "actividad-09",
       "at": "2026-11-25T09:00:00-06:00",
       "title": "Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales",
-      "detail": "Ponente: Dr. Juan Carlos González Islas. Lugar: Centro Cultural Xicotepec.",
+      "detail": "Ponente: Dr. Juan Carlos González Islas. Lugar: Centro Cultural Xicotepec. Resumen: Análisis de la marcha humana mediante inteligencia artificial y ambientes virtuales. Descripción basada en el título del programa.",
       "lane": "cultural",
       "kind": "default"
     },
@@ -191,7 +191,7 @@
       "id": "actividad-10",
       "at": "2026-11-25T09:50:00-06:00",
       "title": "Estado Actual de la Inteligencia Artificial",
-      "detail": "Ponente: Dr. Felix Agustín Castro Espinoza. Lugar: Centro Cultural Xicotepec.",
+      "detail": "Ponente: Dr. Felix Agustín Castro Espinoza. Lugar: Centro Cultural Xicotepec. Resumen: Panorama de la inteligencia artificial: conceptos, alcances, limitaciones y herramientas capaces de generar contenido y ejecutar tareas supervisadas.",
       "lane": "cultural",
       "kind": "default"
     },
@@ -199,7 +199,7 @@
       "id": "actividad-11",
       "at": "2026-11-25T10:40:00-06:00",
       "title": "Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial",
-      "detail": "Ponente: Ing. Sergio Cruz Molina. Lugar: Centro Cultural Xicotepec.",
+      "detail": "Ponente: Ing. Sergio Cruz Molina. Lugar: Centro Cultural Xicotepec. Resumen: Seguridad informática en la era de la IA: infraestructura, operaciones de seguridad y evolución profesional, según la diapositiva de Sergio Cruz.",
       "lane": "cultural",
       "kind": "default"
     },
@@ -207,7 +207,7 @@
       "id": "actividad-12",
       "at": "2026-11-25T12:00:00-06:00",
       "title": "Machine Learning: aplicaciones en la salud",
-      "detail": "Ponente: Dra. Abril Valeria Uriarte Arcia. Lugar: Centro Cultural Xicotepec.",
+      "detail": "Ponente: Dra. Abril Valeria Uriarte Arcia. Lugar: Centro Cultural Xicotepec. Resumen: Aplicaciones del aprendizaje automático en el ámbito de la salud. Descripción basada en el título del programa.",
       "lane": "cultural",
       "kind": "default"
     },
@@ -215,7 +215,7 @@
       "id": "actividad-13",
       "at": "2026-11-25T12:50:00-06:00",
       "title": "La transición hacia el diagnóstico Médico Aumentado por IA",
-      "detail": "Ponente: Dr. Antonio Alarcón Paredes. Lugar: Centro Cultural Xicotepec.",
+      "detail": "Ponente: Dr. Antonio Alarcón Paredes. Lugar: Centro Cultural Xicotepec. Resumen: El papel de la inteligencia artificial en la transición hacia un diagnóstico médico aumentado. Descripción basada en el título del programa.",
       "lane": "cultural",
       "kind": "default"
     },
@@ -223,7 +223,7 @@
       "id": "actividad-14",
       "at": "2026-11-25T13:40:00-06:00",
       "title": "Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva",
-      "detail": "Ponente: Dr. Elías Jesús Ventura Molina. Lugar: Centro Cultural Xicotepec.",
+      "detail": "Ponente: Dr. Elías Jesús Ventura Molina. Lugar: Centro Cultural Xicotepec. Resumen: Inteligencia artificial aplicada al estudio del sueño y la apnea obstructiva. Descripción basada en el título del programa.",
       "lane": "cultural",
       "kind": "default"
     },
@@ -231,7 +231,7 @@
       "id": "actividad-15",
       "at": "2026-11-26T08:00:00-06:00",
       "title": "Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python. I",
-      "detail": "Ponente: MCIC Alan Carlos Curiel Consuelos; MCC Antonello Garibaldi Rodríguez; DCC Emmanuel Alejandro Ruiz Fonseca. Lugar: Laboratorio de cómputo 1 - TI.",
+      "detail": "Ponente: MCIC Alan Carlos Curiel Consuelos; MCC Antonello Garibaldi Rodríguez; DCC Emmanuel Alejandro Ruiz Fonseca. Lugar: Laboratorio de cómputo 1 - TI. Resumen: Taller de ingeniería de prompts y LLMs para integrar modelos de lenguaje en aplicaciones con Python. La foto aportada compara herramientas de asistencia en código.",
       "lane": "taller",
       "kind": "default"
     },
@@ -239,7 +239,7 @@
       "id": "actividad-16",
       "at": "2026-11-26T11:00:00-06:00",
       "title": "Ingeniería de Prompts y LLMs · título recortado",
-      "detail": "Ponente: No visible en la captura de esta sesión. Lugar: Sede no visible en la captura de esta sesión. La fecha y hora sí son visibles. No se infiere el final del título ni se atribuyen los ponentes de la sesión de las 08:00.",
+      "detail": "Ponente: No visible en la captura de esta sesión. Lugar: Sede no visible en la captura de esta sesión. La fecha y hora sí son visibles. No se infiere el final del título ni se atribuyen los ponentes de la sesión de las 08:00. Resumen: La captura solo permite identificar una sesión sobre ingeniería de prompts y LLMs a las 11:00. El resto del título y los ponentes no son visibles.",
       "lane": "taller",
       "kind": "default"
     },
@@ -247,7 +247,7 @@
       "id": "actividad-17",
       "at": "2026-11-27T09:00:00-06:00",
       "title": "EL FRENÓN",
-      "detail": "Ponente: Duilio Jared Carrillo González. Lugar: Cancha techada de la UTXJ.",
+      "detail": "Ponente: Duilio Jared Carrillo González. Lugar: Cancha techada de la UTXJ. Resumen: Conferencia titulada «EL FRENÓN». No se recibió una sinopsis que permita describir con certeza su contenido.",
       "lane": "cancha",
       "kind": "default"
     },
@@ -255,7 +255,7 @@
       "id": "actividad-18",
       "at": "2026-11-27T10:30:00-06:00",
       "title": "IA- ¿tú sabes ?",
-      "detail": "Ponente: L.S.C.A. Raúl Eduardo González Argote. Lugar: Cancha techada de la UTXJ.",
+      "detail": "Ponente: L.S.C.A. Raúl Eduardo González Argote. Lugar: Cancha techada de la UTXJ. Resumen: Conferencia «IA- ¿tú sabes?», dedicada al tema de inteligencia artificial según el título del programa; no se recibió una sinopsis adicional.",
       "lane": "cancha",
       "kind": "default"
     },
@@ -263,7 +263,7 @@
       "id": "actividad-19",
       "at": "2026-11-27T11:10:00-06:00",
       "title": "Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA",
-      "detail": "Ponente: Ing. Fernando Alberto Aguilar Cano. Lugar: Cancha techada de la UTXJ.",
+      "detail": "Ponente: Ing. Fernando Alberto Aguilar Cano. Lugar: Cancha techada de la UTXJ. Resumen: Copilotos de IA en la educación: relación entre código, algoritmos y el futuro del aula. Descripción basada en el título del programa.",
       "lane": "cancha",
       "kind": "default"
     },
@@ -271,7 +271,7 @@
       "id": "actividad-20",
       "at": "2026-11-27T12:45:00-06:00",
       "title": "¿De qué escuela vienes?",
-      "detail": "Ponente: I.T.I.C Rodolfo J. Cuevas Cabrera. Lugar: Cancha techada de la UTXJ.",
+      "detail": "Ponente: I.T.I.C Rodolfo J. Cuevas Cabrera. Lugar: Cancha techada de la UTXJ. Resumen: Actividad titulada «¿De qué escuela vienes?». Las imágenes no incluyen una sinopsis de su contenido.",
       "lane": "cancha",
       "kind": "default"
     },
@@ -279,7 +279,7 @@
       "id": "actividad-21",
       "at": "2026-11-27T13:30:00-06:00",
       "title": "Del Código al Dato: Construyendo la Tecnología del Futuro",
-      "detail": "Ponente: Ing. Uriel Arturo Leal Romero. Lugar: Cancha techada de la UTXJ.",
+      "detail": "Ponente: Ing. Uriel Arturo Leal Romero. Lugar: Cancha techada de la UTXJ. Resumen: Relación entre programación, datos y construcción de tecnología del futuro. Descripción basada en el título del programa.",
       "lane": "cancha",
       "kind": "default"
     },
@@ -287,7 +287,7 @@
       "id": "actividad-22",
       "at": "2026-11-27T14:15:00-06:00",
       "title": "Más Allá del Producto: Personas, Procesos e Innovación",
-      "detail": "Ponente: I.T.I.C. Edith Calva Pacheco. Lugar: Cancha techada de la UTXJ.",
+      "detail": "Ponente: I.T.I.C. Edith Calva Pacheco. Lugar: Cancha techada de la UTXJ. Resumen: Personas, procesos e innovación como parte del desarrollo de productos. Descripción basada en el título del programa.",
       "lane": "cancha",
       "kind": "default"
     },
@@ -295,7 +295,7 @@
       "id": "actividad-23",
       "at": "2026-11-27T15:00:00-06:00",
       "title": "Ecosistemas Digitales",
-      "detail": "Ponente: M.B.A. Perla Salcedo Sánchez. Lugar: Cancha techada de la UTXJ.",
+      "detail": "Ponente: M.B.A. Perla Salcedo Sánchez. Lugar: Cancha techada de la UTXJ. Resumen: Conferencia sobre ecosistemas digitales. Las imágenes aportadas no incluyen una sinopsis más detallada.",
       "lane": "cancha",
       "kind": "default"
     }
@@ -317,6 +317,15 @@
         "No se recibieron actividades del martes 24 de noviembre.",
         "Jueves 26, 11:00: título parcialmente visible; ponentes y sede no visibles.",
         "La línea del tiempo documenta el programa, no certifica asistencia."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Ponentes y temas",
+      "items": [
+        "Consulta CongresoNEXT/index.html para ver los retratos identificados y una descripción de cada actividad.",
+        "Los resúmenes se basan en el material aportado o, cuando se indica, únicamente en el título del programa.",
+        "No se inventan fotos ni sinopsis para las actividades con información incompleta."
       ]
     }
   ]

@@ -1,0 +1,254 @@
+[
+  {
+    "actividad": 1,
+    "archivo": "ponentes/ponente-01.png",
+    "origen": "codex-clipboard-7ca22f06-acd9-4562-8a07-e1ff13a45ee5.png",
+    "encuadre_css": [
+      225,
+      718,
+      288,
+      287
+    ],
+    "sha256": "965815718f9e1cbe5f3d5c661d970a9fc63ac074bb5c5368ba6ee503619c8163"
+  },
+  {
+    "actividad": 2,
+    "archivo": "ponentes/ponente-02.png",
+    "origen": "codex-clipboard-c9481b3a-1d3e-450d-b201-ac9b8778a3c9.png",
+    "encuadre_css": [
+      225,
+      690,
+      290,
+      290
+    ],
+    "sha256": "9ff434f83919c5a819a66fdd6fc0f32aca5692ab3f4e17af577ed16cf4a52a6f"
+  },
+  {
+    "actividad": 3,
+    "archivo": "ponentes/ponente-03.png",
+    "origen": "codex-clipboard-75a66420-9b57-4bf2-a380-b889ff045909.png",
+    "encuadre_css": [
+      200,
+      175,
+      1100,
+      670
+    ],
+    "sha256": "b3f2a7581a93d0ee33ac6249c6657f1cfb585f2eb12d1cdefc1f969ed11512c9"
+  },
+  {
+    "actividad": 4,
+    "archivo": "ponentes/ponente-04.png",
+    "origen": "codex-clipboard-4b3b5e0e-c3bd-45dc-a704-850c9232e485.png",
+    "encuadre_css": [
+      225,
+      700,
+      288,
+      215
+    ],
+    "sha256": "41aac157e1b6ed6b418c43ef2c9ae2f355adee39fd25896f2f00bfda6540e7b1"
+  },
+  {
+    "actividad": 5,
+    "archivo": "ponentes/ponente-05.png",
+    "origen": "codex-clipboard-e4fe3fe1-b7cb-489f-b358-5bf8337e98ac.png",
+    "encuadre_css": [
+      225,
+      645,
+      289,
+      378
+    ],
+    "sha256": "bdc28f4bbf0f10a77d7282da068da089b9af8b7b93190ba8f2f46f66b16e4de4"
+  },
+  {
+    "actividad": 6,
+    "archivo": "ponentes/ponente-06.png",
+    "origen": "codex-clipboard-2b75889b-5a07-4483-87a6-04e08cc1e43a.png",
+    "encuadre_css": [
+      225,
+      610,
+      289,
+      379
+    ],
+    "sha256": "62c699b4fe48d331e7ae4668d7c31f7dd29e3d684c94f4968f99bec1d7593403"
+  },
+  {
+    "actividad": 7,
+    "archivo": "ponentes/ponente-07.png",
+    "origen": "codex-clipboard-54c8bf0f-d790-464a-a52b-cd9ec8c02a2c.png",
+    "encuadre_css": [
+      225,
+      795,
+      289,
+      350
+    ],
+    "sha256": "52a44d458fbf372f30115c13881b606780779eb4a91d694e07ac815331b28d82"
+  },
+  {
+    "actividad": 8,
+    "archivo": "ponentes/ponente-08.png",
+    "origen": "codex-clipboard-aebef3f8-58fe-4cd4-b8f4-a1e733f6c7a3.png",
+    "encuadre_css": [
+      225,
+      698,
+      289,
+      385
+    ],
+    "sha256": "c1c2af31a0b4b79b348d56e2b02ae8480b33f27dab68ab12aaf6020e3d743158"
+  },
+  {
+    "actividad": 9,
+    "archivo": "ponentes/ponente-09.png",
+    "origen": "codex-clipboard-6ec92ef1-893b-4442-a361-dafb9fc9d99f.png",
+    "encuadre_css": [
+      225,
+      809,
+      289,
+      237
+    ],
+    "sha256": "754a12a06d47dfa120dfb3c2fdfa25340cfaedc04870cf1dd84b19f44a15e093"
+  },
+  {
+    "actividad": 10,
+    "archivo": "ponentes/ponente-10.png",
+    "origen": "codex-clipboard-a5288f45-00c3-4482-9776-a9331ddc8cdd.png",
+    "encuadre_css": [
+      225,
+      715,
+      289,
+      414
+    ],
+    "sha256": "6e82a6a111b37c5e5f44b2fb794b6999818ca8f3d55eb1dcad234f8c9f2c2a69"
+  },
+  {
+    "actividad": 11,
+    "archivo": "ponentes/ponente-11.png",
+    "origen": "codex-clipboard-23b1d67c-f626-4b3b-a222-d4eefe915103.png",
+    "encuadre_css": [
+      225,
+      756,
+      289,
+      296
+    ],
+    "sha256": "3d3a16e640329de3ef9464408e127bf3044c14f6c15345b3a19ceb842938942d"
+  },
+  {
+    "actividad": 12,
+    "archivo": "ponentes/ponente-12.png",
+    "origen": "codex-clipboard-51aa017d-4c0c-4d0c-a633-64bfd67e5892.png",
+    "encuadre_css": [
+      225,
+      736,
+      289,
+      369
+    ],
+    "sha256": "a7cdf51d5cf93d1153170f70cf9e2491abc42e83095e9c18115ef13105dc4d42"
+  },
+  {
+    "actividad": 13,
+    "archivo": "ponentes/ponente-13.png",
+    "origen": "codex-clipboard-bcdb5168-7314-4288-a598-7205a4c0510c.png",
+    "encuadre_css": [
+      225,
+      731,
+      289,
+      232
+    ],
+    "sha256": "4bfcef94837c01c492f425f525b2f33a46622c8433158cb600b836354286401e"
+  },
+  {
+    "actividad": 14,
+    "archivo": "ponentes/ponente-14.png",
+    "origen": "codex-clipboard-60ddbab3-b2a9-40a7-a7f9-36bc0fa7e1fa.png",
+    "encuadre_css": [
+      225,
+      659,
+      289,
+      341
+    ],
+    "sha256": "def9079e56b44ddd86a34ae700873815feaa4a762afe5ed1974e26b7bdb14669"
+  },
+  {
+    "actividad": 17,
+    "archivo": "ponentes/ponente-17.png",
+    "origen": "codex-clipboard-92352aad-1c26-4f77-8e3a-87f0cf964ad8.png",
+    "encuadre_css": [
+      225,
+      640,
+      289,
+      292
+    ],
+    "sha256": "5b4b158d9a5edd867b9b93d598864d4db81a6499c5d49eb064de20771faa4b6a"
+  },
+  {
+    "actividad": 18,
+    "archivo": "ponentes/ponente-18.png",
+    "origen": "codex-clipboard-59ba4c84-3358-4af6-9400-5dd880294657.png",
+    "encuadre_css": [
+      225,
+      641,
+      289,
+      283
+    ],
+    "sha256": "a64e7bf2c345c84744179875766357bed646930e483ca58d6048431c30b19fab"
+  },
+  {
+    "actividad": 19,
+    "archivo": "ponentes/ponente-19.png",
+    "origen": "codex-clipboard-c757e7a9-b730-4547-832d-c9bbdaefe3c3.png",
+    "encuadre_css": [
+      225,
+      738,
+      289,
+      407
+    ],
+    "sha256": "bc6c8ccf3fbcfee97bc7e28380135862357c54b314695c19cb34d34c6e7df557"
+  },
+  {
+    "actividad": 20,
+    "archivo": "ponentes/ponente-20.png",
+    "origen": "codex-clipboard-3bcea1ca-0292-4956-bfaf-e933af65c587.png",
+    "encuadre_css": [
+      225,
+      615,
+      289,
+      401
+    ],
+    "sha256": "54722e98e7c8b62151cecff66197742b5ce3854c19f39a7f68916b56d36fa6c7"
+  },
+  {
+    "actividad": 21,
+    "archivo": "ponentes/ponente-21.png",
+    "origen": "codex-clipboard-bf5f9427-4d06-4d49-b063-feb05e102811.png",
+    "encuadre_css": [
+      225,
+      775,
+      289,
+      381
+    ],
+    "sha256": "997996944f2f36d4c936839037baf5da3afc25cde7891467e9d2fe81ea0b575a"
+  },
+  {
+    "actividad": 22,
+    "archivo": "ponentes/ponente-22.png",
+    "origen": "codex-clipboard-c42f14ee-4e56-46af-9be0-de157753b9f4.png",
+    "encuadre_css": [
+      225,
+      714,
+      289,
+      389
+    ],
+    "sha256": "58f0b54c0cb3df6ff64f8d62573c77c9eb7cef84b41831612d1e33e12ee04120"
+  },
+  {
+    "actividad": 23,
+    "archivo": "ponentes/ponente-23.png",
+    "origen": "codex-clipboard-322c09e4-5e0b-4251-a98d-9b4b8c2add8c.png",
+    "encuadre_css": [
+      225,
+      684,
+      289,
+      384
+    ],
+    "sha256": "1d7dbc9d0388271a47587563366986da14f03f4761328d5675b09f0acf3bb2a2"
+  }
+]
