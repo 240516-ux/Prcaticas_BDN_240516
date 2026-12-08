@@ -29,6 +29,10 @@ jobs:
           cp Practica03/docs/diccionario_datos.html _site/
           cp Practica03/docs/diccionario_datos.csv _site/
           cp Practica03/docs/diagramas/modelo_validado.html _site/diagramas/
+          mkdir -p _site/CongresoNEXT _site/.archify/timeline-congreso-next-20261207-170612
+          cp -r CongresoNEXT/. _site/CongresoNEXT/
+          cp .archify/timeline-congreso-next-20261207-170612/congreso-next.html _site/.archify/timeline-congreso-next-20261207-170612/
+          touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
