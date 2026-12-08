@@ -28,7 +28,6 @@
           "actividad-13",
           "actividad-14",
           "actividad-15",
-          "actividad-16",
           "actividad-17",
           "actividad-18",
           "actividad-19",
@@ -71,8 +70,7 @@
         "id": "dia-26",
         "label": "Jueves 26",
         "focus": [
-          "actividad-15",
-          "actividad-16"
+          "actividad-15"
         ],
         "note": "Actividades en orden de fecha y hora."
       },
@@ -119,7 +117,7 @@
       "id": "actividad-01",
       "at": "2026-11-23T09:00:00-06:00",
       "title": "De las Palabras a la Inteligencia Artificial: PLN en Español",
-      "detail": "Ponente: Dr. Víctor Giovanni Morales Trujillo. Lugar: Conferencia virtual. Resumen: Procesamiento del lenguaje natural en español: tipos de datos, tokenización, corpus, recursos lingüísticos y minería de texto. Reflexión propuesta para revisar: Comprendí que el procesamiento del lenguaje natural conecta el lenguaje humano con los datos y los modelos. Punto de interés: Me interesó el recorrido desde la tokenización y los corpus hasta la minería de texto. Reto personal: Preparar un pequeño corpus en español y documentar su limpieza y tokenización.",
+      "detail": "Ponente: Dr. Víctor Giovanni Morales Trujillo. Lugar: Conferencia virtual. Resumen: Procesamiento del lenguaje natural en español: tipos de datos, tokenización, corpus, recursos lingüísticos y minería de texto. Mi reflexión: Me llamó la atención que trabajar con lenguaje no es solo pasarle un texto a una IA. Antes hay que organizarlo y decidir qué información sirve. Eso me ayudó a entender mejor para qué se usan los corpus y la tokenización. Punto de interés: Lo que más me interesó fue cómo se pueden encontrar temas y patrones en textos escritos en español. Reto personal: Quiero probar con un conjunto pequeño de textos en español, limpiarlos y ver qué cambia al separarlos en tokens.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -127,7 +125,7 @@
       "id": "actividad-02",
       "at": "2026-11-23T10:00:00-06:00",
       "title": "Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa",
-      "detail": "Ponente: Dra. Yenny Villuendas-Rey. Lugar: Conferencia virtual. Resumen: IA responsable durante todo su ciclo de vida: sesgos, evaluación por grupos, transparencia y representación equitativa en decisiones de alto impacto. Reflexión propuesta para revisar: Considero que evaluar una IA implica revisar a quién beneficia y qué grupos pueden quedar fuera. Punto de interés: La diferencia entre interpretabilidad y explicabilidad, y los sesgos durante el ciclo de vida. Reto personal: Revisar la representación de grupos en un conjunto de datos y registrar sus limitaciones.",
+      "detail": "Ponente: Dra. Yenny Villuendas-Rey. Lugar: Conferencia virtual. Resumen: IA responsable durante todo su ciclo de vida: sesgos, evaluación por grupos, transparencia y representación equitativa en decisiones de alto impacto. Mi reflexión: Esta conferencia me dejó pensando en que una IA puede dar un resultado que parece correcto y aun así perjudicar a ciertas personas. Para mí, revisar los datos y los errores por grupo es una parte del trabajo que no debería dejarse al final. Punto de interés: Me pareció interesante que explicar cómo funciona un modelo no es lo mismo que explicar por qué dio una respuesta en un caso concreto. Reto personal: En un próximo proyecto quiero revisar a quiénes representan mis datos y anotar qué grupos o casos me están faltando.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -135,7 +133,7 @@
       "id": "actividad-03",
       "at": "2026-11-23T11:00:00-06:00",
       "title": "No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás",
-      "detail": "Ponente: Mtra. Erika Vilches González. Lugar: Conferencia virtual. Resumen: Cómo trabajar con LLMs y agentes: preparación profesional, prompts claros, contexto, memoria externa y revisión humana de los resultados. Reflexión propuesta para revisar: Me llevo la idea de que trabajar con IA requiere saber dirigirla y revisar sus resultados. Punto de interés: Los prompts claros y la organización del contexto en un Second Brain. Reto personal: Crear un archivo de estado para un proyecto y retomarlo con dos asistentes, comparando los resultados.",
+      "detail": "Ponente: Mtra. Erika Vilches González. Lugar: Conferencia virtual. Resumen: Cómo trabajar con LLMs y agentes: preparación profesional, prompts claros, contexto, memoria externa y revisión humana de los resultados. Mi reflexión: Me quedo con la idea de que saber usar IA también implica saber pedir, dar contexto y revisar. Tener acceso a un modelo no resuelve todo; necesito entender lo que estoy haciendo para decidir si la respuesta me sirve. Punto de interés: La idea del Second Brain me pareció útil para no tener que explicar mi proyecto desde cero cada vez que cambio de chat o de herramienta. Reto personal: Voy a empezar con algo sencillo: una carpeta con mis notas y un archivo que diga en qué va mi proyecto, qué decisiones tomé y qué sigue.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -143,7 +141,7 @@
       "id": "actividad-04",
       "at": "2026-11-23T13:00:00-06:00",
       "title": "Hackeando Mentes: La ingeniería Social y su impacto en México",
-      "detail": "Ponente: MGTI Ricardo Luis Ignacio Sánchez. Lugar: Conferencia virtual. Resumen: Ingeniería social y engaños digitales: phishing, smishing, vishing y otras tácticas que buscan aprovechar la confianza de las personas. Reflexión propuesta para revisar: Identifico que la confianza y la prisa pueden utilizarse para engañar a las personas. Punto de interés: Las diferencias entre phishing, smishing, vishing y pretexting. Reto personal: Elaborar una lista de verificación para revisar mensajes sospechosos antes de abrir enlaces.",
+      "detail": "Ponente: MGTI Ricardo Luis Ignacio Sánchez. Lugar: Conferencia virtual. Resumen: Ingeniería social y engaños digitales: phishing, smishing, vishing y otras tácticas que buscan aprovechar la confianza de las personas. Mi reflexión: Lo que me dejó esta charla es que un engaño puede empezar con un mensaje que se ve normal. La prisa o la confianza pueden hacer que uno comparta información sin detenerse a revisar quién la está pidiendo. Punto de interés: Me interesó distinguir las formas de suplantación por correo, mensajes y llamadas, porque pueden aparecer en situaciones de todos los días. Reto personal: Quiero acostumbrarme a verificar al remitente por otro medio antes de abrir un enlace o compartir un código, sobre todo si el mensaje mete presión.",
       "lane": "virtual",
       "kind": "default"
     },
@@ -199,7 +197,7 @@
       "id": "actividad-11",
       "at": "2026-11-25T10:40:00-06:00",
       "title": "Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial",
-      "detail": "Ponente: Ing. Sergio Cruz Molina. Lugar: Centro Cultural Xicotepec. Resumen: Seguridad informática en la era de la IA: infraestructura, operaciones de seguridad y evolución profesional, según la diapositiva de Sergio Cruz. Reflexión propuesta para revisar: Relaciono la seguridad informática con un proceso continuo de conectar, proteger y evolucionar. Punto de interés: La trayectoria desde infraestructura y redes hasta operaciones de seguridad y liderazgo técnico. Reto personal: Documentar medidas de protección para un servicio de mi proyecto y cómo comprobarlas.",
+      "detail": "Ponente: Ing. Sergio Cruz Molina. Lugar: Centro Cultural Xicotepec. Resumen: Seguridad informática en la era de la IA: infraestructura, operaciones de seguridad y evolución profesional, según la diapositiva de Sergio Cruz. Mi reflexión: Me gustó ver que una trayectoria en seguridad se va construyendo desde las bases, como redes e infraestructura. Me hizo pensar que necesito entender bien los servicios que uso antes de querer protegerlos. Punto de interés: Me llamó la atención el paso de operar redes a investigar alertas y atender incidentes. Es un camino que me gustaría conocer mejor. Reto personal: Voy a tomar un servicio de mi proyecto, revisar cómo se controla el acceso y dejar por escrito qué medidas tiene y cuáles le faltan.",
       "lane": "cultural",
       "kind": "default"
     },
@@ -231,15 +229,7 @@
       "id": "actividad-15",
       "at": "2026-11-26T08:00:00-06:00",
       "title": "Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python. I",
-      "detail": "Ponente: MCIC Alan Carlos Curiel Consuelos; MCC Antonello Garibaldi Rodríguez; DCC Emmanuel Alejandro Ruiz Fonseca. Lugar: Laboratorio de cómputo 1 - TI. Resumen: Taller de ingeniería de prompts y LLMs para integrar modelos de lenguaje en aplicaciones con Python. La foto aportada compara herramientas de asistencia en código. Reflexión propuesta para revisar: El taller me permitió relacionar el uso de modelos de lenguaje con tareas concretas de programación en Python. Punto de interés: La comparación de herramientas para asistencia en código mostrada durante el taller. Reto personal: Construir un script pequeño con ayuda de un LLM y verificar su funcionamiento con ejemplos propios.",
-      "lane": "taller",
-      "kind": "default"
-    },
-    {
-      "id": "actividad-16",
-      "at": "2026-11-26T11:00:00-06:00",
-      "title": "Ingeniería de Prompts y LLMs · título recortado",
-      "detail": "Ponente: No visible en la captura de esta sesión. Lugar: Sede no visible en la captura de esta sesión. La fecha y hora sí son visibles. No se infiere el final del título ni se atribuyen los ponentes de la sesión de las 08:00. Resumen: La captura solo permite identificar una sesión sobre ingeniería de prompts y LLMs a las 11:00. El resto del título y los ponentes no son visibles.",
+      "detail": "Ponente: MCIC Alan Carlos Curiel Consuelos; MCC Antonello Garibaldi Rodríguez; DCC Emmanuel Alejandro Ruiz Fonseca. Lugar: Laboratorio de cómputo 1 - TI. Resumen: Taller de ingeniería de prompts y LLMs para integrar modelos de lenguaje en aplicaciones con Python. La foto aportada compara herramientas de asistencia en código. Mi reflexión: El taller me ayudó a relacionar los LLMs con algo que puedo practicar: programar en Python. Me quedo con que la ayuda del modelo sirve más cuando puedo entender el código, probarlo y darme cuenta de sus errores. Punto de interés: Me interesó comparar las herramientas de asistencia en código y pensar cuál puede servir mejor según la tarea que tenga enfrente. Reto personal: Quiero hacer un script pequeño con ayuda de un LLM, ejecutarlo con distintos ejemplos y poder explicar qué hace cada parte del código.",
       "lane": "taller",
       "kind": "default"
     },
@@ -306,7 +296,7 @@
       "title": "Programa de la semana",
       "items": [
         "Alan Cruz Baltazar · Línea del tiempo del 2.º Congreso NEXT.",
-        "23 actividades identificadas en 22 capturas, sin duplicar las tarjetas repetidas.",
+        "22 actividades, con las capturas repetidas del taller reunidas en la sesión de las 08:00.",
         "Los horarios son los publicados en las capturas; no se atribuyen duraciones ni horarios de cierre."
       ]
     },
@@ -314,8 +304,6 @@
       "dot": "amber",
       "title": "Alcance de las capturas",
       "items": [
-        "No se recibieron actividades del martes 24 de noviembre.",
-        "Jueves 26, 11:00: título parcialmente visible; ponentes y sede no visibles.",
         "La línea del tiempo documenta el programa, no certifica asistencia."
       ]
     },
