@@ -24,7 +24,7 @@ Para preparar la condición de prueba guardé el stock del producto 16514 (15 un
 
 La consulta final mostró exactamente los códigos C1–C5 con IDs 2–6: cuatro Delivered y uno Canceled. Son operaciones simuladas, sin cobros bancarios ni entregas físicas. El importe inicial del caso 3 precede al reembolso; el del caso 5 no representa un cobro.
 
-La rutina selecciona los tres productos del caso 3 mediante una categoría común. La comprobación adicional por consulta de esa categoría queda pendiente. Verifiqué los roles mediante CURRENT_ROLE en la sesión; los triggers existentes registran el actor, pero no guardan el rol activo (actor_roles NULL).
+La consulta del caso 3 confirmó category_ID = 1 con tres productos distintos del pedido. Verifiqué los roles mediante CURRENT_ROLE en la sesión; los triggers existentes registran el actor, pero no guardan el rol activo (actor_roles NULL).
 
 Comprobé el respaldo privado previo por su tamaño y el cierre del dump. No realicé una prueba de restauración. Este registro no incluye credenciales, hashes ni respaldos de la base de datos.
 
@@ -32,6 +32,12 @@ Comprobé el respaldo privado previo por su tamaño y el cierre del dump. No rea
 
 Los scripts `scripts/caso1.sql` a `caso5.sql` contienen parametros ficticios concretos para los cinco escenarios y mantienen los codigos ya ejecutados. Son referencias de la simulacion: no deben repetirse sobre las ordenes existentes. El hash de registro se genera al ejecutar y no es el hash almacenado originalmente. Los textos descriptivos de domicilio se normalizan; los destinatarios, etiquetas, usuarios y referencias ficticias conservan los utilizados.
 
-`queries/cierre_practica04.sql` permite revisar las ordenes existentes, categoria compartida, proveedor, cantidades, tipos de pago y transacciones sin crear compras. Incluí la consulta adicional de categoría para completar su comprobación en el VPS; todavía no la he ejecutado.
+`queries/cierre_practica04.sql` permite revisar las ordenes existentes, categoria compartida, proveedor, cantidades, tipos de pago y transacciones sin crear compras. Ejecuté la consulta adicional de categoría en el VPS: devolvió categoría 1 con tres productos.
 
 Antes de las compras consulté el catálogo: tenía 7,506 usuarios y 22,007 productos. Para los casos 2–5 utilicé usuarios existentes y conservé ese catálogo de productos. Los estados de atencion se representan con Preparing/Accepted y finalmente Delivered, o Canceled para inventario insuficiente.
+
+## Conteos posteriores a las compras
+
+El 9 de diciembre de 2026 a las 07:14:11 UTC ejecuté COUNT(*) sobre las 25 tablas de mi `bd_test`. Registré 5 carritos, 5 órdenes, 6 subórdenes, 22 partidas de carrito, 22 partidas de pedido, 9 pagos, 18 transacciones, 6 envíos, 2 cancelaciones, 1 devolución y 1 reembolso. El catálogo contiene 22,007 productos; hay 7,507 usuarios y 7,501 perfiles.
+
+Los conteos completos se conservan en `Practica03/docs/conteos_vps.json`. Las capturas originales y las proyecciones de resultados comprobados se integran al diccionario publicado. Los datos mostrados de cada caso pertenecen a mis órdenes C1–C5.

@@ -1,0 +1,758 @@
+{
+  "schema": "bd_test",
+  "fecha": "2026-12-09",
+  "origen": "Consultas y capturas de la ejecución de Práctica 04",
+  "scope": "Proyecciones de resultados comprobados; no son exportaciones completas ni conteos globales de tablas.",
+  "cases": [
+    {
+      "id": 1,
+      "title": "Compra exitosa sin modificaciones",
+      "order_id": 2,
+      "code": "P04-240516-C1",
+      "status": "Delivered",
+      "amount": "1500.00",
+      "summary": "Usuario nuevo, cinco productos y cantidades diferentes; pago único con débito y entrega en Casa.",
+      "steps": [
+        "Registro con AppWeb y user_not_registered.",
+        "Selección de cinco productos activos; cantidades 1, 2, 3, 4 y 5.",
+        "Carrito, pedido, domicilio Casa y débito ficticio de 16 dígitos.",
+        "Activación de buyer; pago de $1,500.00, autorización y captura exitosas.",
+        "Orden y envío Delivered."
+      ],
+      "tables": [
+        "tb_users",
+        "tb_people",
+        "tb_carts",
+        "tbd_cart_items",
+        "tb_orders",
+        "tb_payments",
+        "tb_payment_transaction",
+        "tb_shipments"
+      ],
+      "evidence": [
+        {
+          "file": "caso1-pago-entrega",
+          "caption": "Consulta del pago y de las transacciones Authorization/Capture, y envío entregado."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Crédito, reclamación y reenvío",
+      "order_id": 3,
+      "code": "P04-240516-C2",
+      "status": "Delivered",
+      "amount": "3500.00",
+      "summary": "Usuario existente, diez productos aleatorios, seis mensualidades; la sexta se rechazó y se completó un reemplazo por daño.",
+      "steps": [
+        "Usuario 10; diez productos, cantidades entre 1 y 5.",
+        "Domicilio Trabajo y crédito ficticio de 16 dígitos.",
+        "Cinco cuotas de $583.33 pagadas y una de $583.35 fallida.",
+        "Rechazo: límite excedido de crédito.",
+        "Devolución de una unidad dañada del producto 20581, estado Completed.",
+        "Envíos originales y reemplazo Delivered."
+      ],
+      "tables": [
+        "tb_carts",
+        "tbd_cart_items",
+        "tb_orders",
+        "tb_payments",
+        "tb_payment_transaction",
+        "tb_returns",
+        "tbd_return_items",
+        "tb_shipments"
+      ],
+      "evidence": [
+        {
+          "file": "caso2-pagos",
+          "caption": "Seis pagos mensuales; cinco aprobados y el último rechazado."
+        },
+        {
+          "file": "caso2-reenvio",
+          "caption": "Devolución completada y envío REEMPLAZO entregado."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Cancelación y reembolso parcial",
+      "order_id": 4,
+      "code": "P04-240516-C3",
+      "status": "Delivered",
+      "amount": "600.00",
+      "summary": "Tres productos de la categoría 1, Casa Papas, Spin y pago en efectivo; cancelación parcial y ajuste a $500.00.",
+      "steps": [
+        "Usuario 11; cantidades 1, 2 y 3, dentro del rango 1–10.",
+        "Consulta comprobada: category_ID = 1, con tres productos distintos del pedido.",
+        "Domicilio Casa Papas y Spin ficticio de 16 dígitos.",
+        "Pago único de $600.00 en efectivo.",
+        "Cancelación de una unidad por $100.00; subtotal vigente de $500.00.",
+        "Reembolso de $100.00 Paid y entrega del pedido restante."
+      ],
+      "tables": [
+        "tb_orders",
+        "tbd_order_items",
+        "tb_payments",
+        "tb_order_cancellations",
+        "tbd_cancellation_items",
+        "tb_refunds",
+        "tb_shipments"
+      ],
+      "evidence": [
+        {
+          "file": "caso3-reembolso",
+          "caption": "Cancelación Completed, pago de $600.00 y reembolso de $100.00 Paid."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Entrega en punto de recolección",
+      "order_id": 5,
+      "code": "P04-240516-C4",
+      "status": "Delivered",
+      "amount": "600.00",
+      "summary": "Tres productos del mismo proveedor, SPEI asociado al pago en efectivo y recolección por ausencia del destinatario.",
+      "steps": [
+        "Usuario 12; tres productos en una suborden de proveedor.",
+        "Cantidades entre 1 y 3; domicilio Casa.",
+        "SPEI ficticio de 16 dígitos; pago único de $600.00 en efectivo.",
+        "La rutina registra el intento fallido y la entrega final.",
+        "Consulta de instrucciones: ausencia del destinatario y punto de recolección.",
+        "Envío P04-240516-C4-S1 Delivered."
+      ],
+      "tables": [
+        "tb_buyer_orders",
+        "tbd_order_items",
+        "tb_payments",
+        "tbd_user_payment_methods",
+        "tb_user_addresses",
+        "tb_shipments"
+      ],
+      "evidence": [
+        {
+          "file": "caso4-recoleccion",
+          "caption": "Pago SPEI y domicilio con instrucciones de recolección; envío Delivered."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Cancelación por falta de inventario",
+      "order_id": 6,
+      "code": "P04-240516-C5",
+      "status": "Canceled",
+      "amount": "100.00",
+      "summary": "Una unidad sin existencias, cancelación completa y cupón disponible nuevamente; no hubo cobro ni envío.",
+      "steps": [
+        "Usuario 13 y domicilio Casa; cupón de regalo.",
+        "Condición de laboratorio: producto 16514 con stock temporal de 15 a 0.",
+        "Solicitud de una unidad y cancelación por Falta de inventario.",
+        "Cancelación Completed; cupón ID 6 con coupon_available = 1.",
+        "Consulta: cero pagos y cero envíos de la orden 6.",
+        "Inventario del producto 16514 restaurado y comprobado en 15."
+      ],
+      "tables": [
+        "tb_orders",
+        "tb_order_cancellations",
+        "tbd_cancellation_items",
+        "tbd_user_payment_methods",
+        "tb_products"
+      ],
+      "evidence": [
+        {
+          "file": "caso5-cupon-cancelacion",
+          "caption": "Cero pagos, cero envíos y cancelación Completed por falta de inventario. La disponibilidad del cupón fue comprobada en otra consulta."
+        }
+      ]
+    }
+  ],
+  "activities": {
+    "tb_users": {
+      "summary": "Registro del usuario nuevo del caso 1 y selección de usuarios existentes 10–13.",
+      "source": "Ejecución y consultas de sesión"
+    },
+    "tb_people": {
+      "summary": "Alta del perfil personal del usuario nuevo del caso 1.",
+      "source": "Operación implementada en la rutina"
+    },
+    "tb_products": {
+      "summary": "Productos usados en las compras; inventario del producto 16514 restaurado a 15 después del caso 5.",
+      "source": "Consultas de productos e inventario"
+    },
+    "tbc_categories": {
+      "summary": "La consulta del caso 3 confirmó la categoría 1 compartida por los tres productos del pedido.",
+      "source": "Consulta de categoría común ejecutada en el VPS"
+    },
+    "tbd_products_categories": {
+      "summary": "La consulta del caso 3 confirmó la categoría 1 compartida por los tres productos del pedido.",
+      "source": "Consulta de categoría común ejecutada en el VPS"
+    },
+    "tbd_products_users_providers": {
+      "summary": "Relación de proveedor para las compras; el caso 4 selecciona un único proveedor.",
+      "source": "Selección de rutina y consulta de suborden"
+    },
+    "tb_carts": {
+      "summary": "Creación de un carrito para cada caso.",
+      "source": "Operación implementada en la rutina"
+    },
+    "tbd_cart_items": {
+      "summary": "Cinco, diez, tres, tres y un producto, respectivamente, con sus cantidades.",
+      "source": "Inserción de rutina y consultas de partidas"
+    },
+    "tb_orders": {
+      "summary": "Cinco órdenes: IDs 2–6, cuatro Delivered y una Canceled.",
+      "source": "Consulta final del VPS"
+    },
+    "tb_buyer_orders": {
+      "summary": "Subórdenes por proveedor; subtotal del caso 3 ajustado a 500.00.",
+      "source": "Consultas de subórdenes y subtotal"
+    },
+    "tbd_order_items": {
+      "summary": "Partidas, cantidades y precios de cada compra; se conserva la partida cancelada.",
+      "source": "Consultas de partidas del VPS"
+    },
+    "tb_shipments": {
+      "summary": "Entregas, reemplazo del caso 2 y recolección del caso 4; caso 5 sin envío.",
+      "source": "Consultas de envíos del VPS"
+    },
+    "tb_user_addresses": {
+      "summary": "Casa, Trabajo y Casa Papas; instrucciones de recolección del caso 4.",
+      "source": "Consultas de domicilios del VPS"
+    },
+    "tbd_address_components": {
+      "summary": "País, estado, ciudad, calle y código postal de los domicilios ficticios.",
+      "source": "Operación implementada en la rutina"
+    },
+    "tbc_payment_methods_types": {
+      "summary": "Tipos activos: débito, crédito, Spin, SPEI y cupón de regalo.",
+      "source": "Consulta del catálogo de métodos"
+    },
+    "tbd_user_payment_methods": {
+      "summary": "Instrumentos ficticios de los cinco casos; cupón del caso 5 disponible nuevamente.",
+      "source": "Consultas de métodos y cupón"
+    },
+    "tb_payments": {
+      "summary": "Un pago en C1, seis en C2, uno en C3 y uno en C4. C5 no registra pagos.",
+      "source": "Consultas de pagos del VPS"
+    },
+    "tb_payment_transaction": {
+      "summary": "Autorización/captura del caso 1 y autorizaciones mensuales del caso 2, incluida la rechazada.",
+      "source": "Consultas de transacciones del VPS"
+    },
+    "tb_order_cancellations": {
+      "summary": "Cancelación parcial del caso 3 y cancelación por inventario del caso 5.",
+      "source": "Consultas de cancelaciones del VPS"
+    },
+    "tbd_cancellation_items": {
+      "summary": "Una unidad cancelada en C3 y una en C5, vinculadas a sus partidas.",
+      "source": "Consultas de partidas canceladas"
+    },
+    "tb_returns": {
+      "summary": "Devolución por producto recibido dañado en C2; estado Completed.",
+      "source": "Consulta de devoluciones del VPS"
+    },
+    "tbd_return_items": {
+      "summary": "Una unidad del producto 20581 con condición Damaged en C2.",
+      "source": "Consulta de partidas devueltas"
+    },
+    "tb_refunds": {
+      "summary": "Reembolso parcial de 100.00, Paid, asociado al pago del caso 3.",
+      "source": "Consulta de reembolso del VPS"
+    },
+    "tb_logs": {
+      "summary": "Auditoría mediante triggers existentes; no se ha consultado el total posterior de entradas.",
+      "source": "Definiciones de triggers revisadas"
+    },
+    "tbd_users_wishlist_products": {
+      "summary": "La lista de deseos no interviene en los cinco casos de compra.",
+      "source": "Sin operaciones de Práctica 04"
+    }
+  },
+  "samples": {
+    "tb_orders": {
+      "columns": [
+        "ID",
+        "order_code",
+        "order_status"
+      ],
+      "rows": [
+        [
+          2,
+          "P04-240516-C1",
+          "Delivered"
+        ],
+        [
+          3,
+          "P04-240516-C2",
+          "Delivered"
+        ],
+        [
+          4,
+          "P04-240516-C3",
+          "Delivered"
+        ],
+        [
+          5,
+          "P04-240516-C4",
+          "Delivered"
+        ],
+        [
+          6,
+          "P04-240516-C5",
+          "Canceled"
+        ]
+      ]
+    },
+    "tb_products": {
+      "columns": [
+        "ID",
+        "current_stock",
+        "Comprobación"
+      ],
+      "rows": [
+        [
+          16514,
+          15,
+          "Inventario restaurado tras C5"
+        ]
+      ]
+    },
+    "tbd_order_items": {
+      "columns": [
+        "Orden",
+        "product_ID",
+        "quantity",
+        "unit_price",
+        "subtotal"
+      ],
+      "rows": [
+        [
+          2,
+          15009,
+          1,
+          "100.00",
+          "100.00"
+        ],
+        [
+          2,
+          15010,
+          2,
+          "100.00",
+          "200.00"
+        ],
+        [
+          2,
+          15011,
+          3,
+          "100.00",
+          "300.00"
+        ],
+        [
+          2,
+          15012,
+          4,
+          "100.00",
+          "400.00"
+        ],
+        [
+          2,
+          15013,
+          5,
+          "100.00",
+          "500.00"
+        ],
+        [
+          4,
+          15009,
+          1,
+          "100.00",
+          "100.00"
+        ],
+        [
+          4,
+          15109,
+          2,
+          "100.00",
+          "200.00"
+        ],
+        [
+          4,
+          15209,
+          3,
+          "100.00",
+          "300.00"
+        ]
+      ]
+    },
+    "tb_payments": {
+      "columns": [
+        "Caso",
+        "Orden",
+        "amount",
+        "payment_status",
+        "payment_channel"
+      ],
+      "rows": [
+        [
+          1,
+          2,
+          "1500.00",
+          "Paid",
+          "Tarjeta"
+        ],
+        [
+          2,
+          3,
+          "583.33",
+          "Paid",
+          "Tarjeta"
+        ],
+        [
+          2,
+          3,
+          "583.33",
+          "Paid",
+          "Tarjeta"
+        ],
+        [
+          2,
+          3,
+          "583.33",
+          "Paid",
+          "Tarjeta"
+        ],
+        [
+          2,
+          3,
+          "583.33",
+          "Paid",
+          "Tarjeta"
+        ],
+        [
+          2,
+          3,
+          "583.33",
+          "Paid",
+          "Tarjeta"
+        ],
+        [
+          2,
+          3,
+          "583.35",
+          "Failed",
+          "Tarjeta"
+        ],
+        [
+          3,
+          4,
+          "600.00",
+          "Paid",
+          "Efectivo"
+        ],
+        [
+          4,
+          5,
+          "600.00",
+          "Paid",
+          "Efectivo"
+        ]
+      ]
+    },
+    "tb_payment_transaction": {
+      "columns": [
+        "Orden",
+        "transaction_type",
+        "transaction_status",
+        "rejection_reason"
+      ],
+      "rows": [
+        [
+          2,
+          "Authorization",
+          "Success",
+          null
+        ],
+        [
+          2,
+          "Capture",
+          "Success",
+          null
+        ],
+        [
+          3,
+          "Authorization",
+          "Success",
+          null
+        ],
+        [
+          3,
+          "Authorization",
+          "Success",
+          null
+        ],
+        [
+          3,
+          "Authorization",
+          "Success",
+          null
+        ],
+        [
+          3,
+          "Authorization",
+          "Success",
+          null
+        ],
+        [
+          3,
+          "Authorization",
+          "Success",
+          null
+        ],
+        [
+          3,
+          "Authorization",
+          "Failed",
+          "límite excedido de crédito"
+        ]
+      ]
+    },
+    "tbd_user_payment_methods": {
+      "columns": [
+        "ID",
+        "label",
+        "coupon_available"
+      ],
+      "rows": [
+        [
+          6,
+          "Cupon ficticio caso 5",
+          1
+        ]
+      ]
+    },
+    "tb_order_cancellations": {
+      "columns": [
+        "Orden",
+        "reason",
+        "cancellation_status"
+      ],
+      "rows": [
+        [
+          4,
+          "Cancelacion parcial del comprador",
+          "Completed"
+        ],
+        [
+          6,
+          "Falta de inventario",
+          "Completed"
+        ]
+      ]
+    },
+    "tbd_cancellation_items": {
+      "columns": [
+        "Orden",
+        "quantity",
+        "Comprobación"
+      ],
+      "rows": [
+        [
+          4,
+          1,
+          "Cancelación parcial"
+        ],
+        [
+          6,
+          1,
+          "Falta de inventario"
+        ]
+      ]
+    },
+    "tb_returns": {
+      "columns": [
+        "ID",
+        "reason",
+        "return_status"
+      ],
+      "rows": [
+        [
+          2,
+          "Producto recibido dañado",
+          "Completed"
+        ]
+      ]
+    },
+    "tbd_return_items": {
+      "columns": [
+        "Caso",
+        "product_ID",
+        "quantity",
+        "item_condition"
+      ],
+      "rows": [
+        [
+          2,
+          20581,
+          1,
+          "Damaged"
+        ]
+      ]
+    },
+    "tb_refunds": {
+      "columns": [
+        "Orden",
+        "Pago original",
+        "amount",
+        "refund_status"
+      ],
+      "rows": [
+        [
+          4,
+          "600.00",
+          "100.00",
+          "Paid"
+        ]
+      ]
+    },
+    "tb_shipments": {
+      "columns": [
+        "Caso",
+        "tracking_number / ID",
+        "shipment_status"
+      ],
+      "rows": [
+        [
+          1,
+          "ID 2",
+          "Delivered"
+        ],
+        [
+          2,
+          "P04-240516-C2-S1",
+          "Delivered"
+        ],
+        [
+          2,
+          "P04-240516-C2-S2",
+          "Delivered"
+        ],
+        [
+          2,
+          "P04-240516-C2-REEMPLAZO",
+          "Delivered"
+        ],
+        [
+          3,
+          "Entrega en Casa Papas",
+          "Delivered"
+        ],
+        [
+          4,
+          "P04-240516-C4-S1",
+          "Delivered"
+        ]
+      ]
+    },
+    "tb_user_addresses": {
+      "columns": [
+        "Caso",
+        "address_label",
+        "Comprobación"
+      ],
+      "rows": [
+        [
+          1,
+          "Casa",
+          "Domicilio ficticio"
+        ],
+        [
+          2,
+          "Trabajo",
+          "Oficina ficticia"
+        ],
+        [
+          3,
+          "Casa Papas",
+          "Entrega comprobada"
+        ],
+        [
+          4,
+          "Casa",
+          "Recolección por ausencia del destinatario"
+        ],
+        [
+          5,
+          "Casa",
+          "Compra cancelada"
+        ]
+      ]
+    },
+    "tbc_payment_methods_types": {
+      "columns": [
+        "ID",
+        "code",
+        "status"
+      ],
+      "rows": [
+        [
+          2,
+          "DEBIT_CARD",
+          1
+        ],
+        [
+          3,
+          "CREDIT_CARD",
+          1
+        ],
+        [
+          4,
+          "SPIN",
+          1
+        ],
+        [
+          5,
+          "SPEI",
+          1
+        ],
+        [
+          6,
+          "GIFT_COUPON",
+          1
+        ]
+      ]
+    },
+    "tbc_categories": {
+      "columns": [
+        "Categoría comprobada en C3",
+        "Productos del pedido"
+      ],
+      "rows": [
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    "tbd_products_categories": {
+      "columns": [
+        "category_ID",
+        "product_ID (caso 3)"
+      ],
+      "rows": [
+        [
+          1,
+          15009
+        ],
+        [
+          1,
+          15109
+        ],
+        [
+          1,
+          15209
+        ]
+      ]
+    }
+  }
+}

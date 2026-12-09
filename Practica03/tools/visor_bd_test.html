@@ -67,7 +67,7 @@ modules.forEach((tag, column) => {
     button.className = 'node';
     button.style.setProperty('--module', color);
     make('b', table.id, button);
-    make('small', table.tag + ' · ' + table.fields.length + ' columnas', button);
+    make('small', table.tag + ' · ' + table.fields.length + ' columnas' + (table.count === null ? '' : ' · ' + table.count.toLocaleString('es-MX') + ' filas'), button);
     const node = {table, button, x: 24 + 305 * column, y: 26 + 105 * row};
     nodes.set(table.id, node);
     button.addEventListener('pointerenter', () => { hovered = table.id; highlight(); });

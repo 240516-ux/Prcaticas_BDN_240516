@@ -1891,7 +1891,7 @@
         "34 relaciones dibujadas y 2 autorreferencias documentadas.",
         "tbc_categories.(sup_id_category) referencia (ID).",
         "tbd_address_components.(address_ID, address_sup_ID) referencia (address_ID, ID).",
-        "Tres columnas nuevas de Práctica 04; sin conteos actuales de filas."
+        "Tres columnas nuevas de Práctica 04. Consulta los registros y las capturas en el diccionario."
       ]
     }
   ]

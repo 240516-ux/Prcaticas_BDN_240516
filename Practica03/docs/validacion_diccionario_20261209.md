@@ -4,11 +4,17 @@
 
 Documenté las tres columnas incorporadas en Práctica 04: `tb_payment_transaction.rejection_reason`, `tb_payments.payment_channel` y `tbd_user_payment_methods.coupon_available`. El diccionario, el CSV y el MERE contienen 25 tablas y 210 columnas. Se conservan 36 restricciones de clave foránea: 34 relaciones dibujadas y dos autorreferencias descritas en sus campos.
 
-La base documental procede de la exportación propia del VPS del 11 de noviembre y de los cambios comprobados durante Práctica 04. No representa una exportación completa nueva del servidor. Los conteos del 13 de noviembre se conservan como históricos; no se presentan como conteos posteriores a las compras. La consulta `queries/conteos_diccionario_vps.sql` permite obtener otra medición completa con COUNT(*).
+La base documental procede de la exportación propia del VPS del 11 de noviembre y de los cambios comprobados durante Práctica 04. La medición actual de filas se obtuvo el 9 de diciembre de 2026 a las 07:14:11 UTC mediante COUNT(*) sobre las 25 tablas. Suma 186,047 filas e incluye 7,507 usuarios, 7,501 perfiles, 22,007 productos y 93,079 entradas de auditoría. Los conteos de noviembre se conservan por separado como históricos.
 
-## Navegación del diccionario
+## Navegación, resultados e imágenes
 
-Comprobé en Chrome las pantallas de 1440×900 y 390×900: menú izquierdo en escritorio, menú superior plegable en móvil, búsqueda de tablas, búsqueda de campos, filtro de módulo, apertura de tablas y restauración de filtros. Las 25 tablas y las 210 columnas están disponibles sin desbordamiento horizontal de la página. Revisé las capturas de ambas pantallas.
+Las pruebas en Chrome comprueban pantallas de 1440×1000 y 390×1000: panel lateral completo desde el borde izquierdo en escritorio, menú desplegable sobre el contenido en móvil, búsqueda de tablas y campos, filtro por módulo y navegación entre los cinco casos y las tablas. No hay desbordamiento horizontal de la página.
+
+El inventario muestra las cifras exactas de las 25 tablas. Cada tabla explica su participación en Práctica 04 y 16 incluyen proyecciones de resultados comprobados. Estas proyecciones no se presentan como exportaciones completas. La lista de deseos tiene cero registros en la medición actual.
+
+Se incorporaron siete capturas originales propias de la ejecución en MySQL: seis capturas de comprobaciones por caso y la consulta final de órdenes. Cada captura tiene descripción, ampliación en un diálogo y acceso al archivo original. Las pruebas confirman que las siete imágenes cargan y que el visor se abre y se cierra. Las imágenes no se modificaron ni se generaron artificialmente. Se revisaron capturas de la interfaz en escritorio y móvil.
+
+La verificación es reproducible con `node Practica03/tools/verificar_diccionario.mjs`; utiliza Chrome y la instalación local de Archify. El resultado se guarda en `.archify/diccionario-resultados-20261209/verificacion-navegador.json`.
 
 ## Diagramas de Archify
 
@@ -18,4 +24,6 @@ El MERE completo también está actualizado y pasó la validación estructural y
 
 ## Alcance
 
-Conservé el generador y su plantilla para regenerar el diccionario. No modifiqué la base de datos durante esta actualización. No utilicé contenido ni archivos de otro diccionario.
+Conservé el generador y su plantilla para regenerar el diccionario. No modifiqué la base de datos durante esta actualización. Las mediciones y las capturas corresponden a mi base `bd_test` y a mis órdenes C1–C5.
+
+La consulta de categoría del caso 3 devolvió category_ID = 1 y productos = 3. Esta comprobación también se refleja en los resultados publicados.

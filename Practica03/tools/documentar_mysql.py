@@ -5,8 +5,10 @@ import html
 import json
 import re
 import subprocess
+from datetime import datetime
 from collections import Counter
 from pathlib import Path
+from documentar_compras import case_details, sample_table, counts_summary
 
 USER_COLUMN_DESCRIPTIONS = {
     'ID': 'Identificador único del usuario, asignado automáticamente.',
@@ -177,11 +179,15 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
     def esc(value):
         return html.escape('NULL' if value is None else str(value))
 
+    evidence_path = Path(__file__).resolve().parents[1] / 'docs' / 'resultados_practica04.json'
+    evidence = json.loads(evidence_path.read_text(encoding='utf-8'))
+    cases_html, cases_menu = case_details(evidence)
     labels = {'Catalogo': 'Catálogo', 'Auditoria': 'Auditoría'}
     colors = ['#b6a2ff', '#65d9ea', '#8dddac', '#ffc374', '#ffa9ce', '#f1d48a', '#a0b7da']
     tags = list(dict.fromkeys(entity['tag'] for entity in entities))
     counts = snapshot['counts'] if snapshot else {}
     fmt = lambda value: f'{value:,}'.replace(',', ' ')
+    count_date = datetime.fromisoformat(snapshot['fecha']).strftime('%d/%m/%Y · %H:%M:%S UTC') if snapshot else 'Sin medición completa'
     results = ''
     if snapshot:
         names = {e['id'] for e in entities}
@@ -194,7 +200,7 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
             f'<p>{esc(snapshot["origen"])} · {esc(snapshot["fecha"])}</p>'
             f'<p>{fmt(sum(counts.values()))} filas sumadas entre todas las tablas físicas. '
             f'Incluye {fmt(counts["tb_people"])} perfiles y {fmt(counts["tb_logs"])} entradas de bitácora.</p>'
-            f'<p>{len(rows)} columnas · {fk_count} claves foráneas · {view_count} vistas.</p></details>'
+            f'<p>{len(rows)} columnas · {fk_count} claves foráneas. Medición UTC: {esc(snapshot["fecha"])}.</p></details>'
         )
     accents = dict(zip(tags, colors))
     by_table = {}
@@ -203,8 +209,7 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
     totals = [('Tablas', len(entities)), ('Columnas', len(rows)), ('Claves foráneas', fk_count)]
     totals += [('Dominios', len(tags))]
     if snapshot:
-        totals = [('Tablas', len(entities)), ('Triggers', len(metadata.get('triggers', []))),
-                  ('Productos', counts['tb_products']), ('Usuarios', counts['tb_users'])]
+        totals += [('Productos', counts['tb_products']), ('Usuarios', counts['tb_users'])]
     inventory, sections, overview = [], [], []
     trigger_counts = Counter(t['EVENT_OBJECT_TABLE'] for t in metadata.get('triggers', []))
     headings = ['Nombre del campo', 'Tipo de dato', 'Llave (PK/FK)', 'Nulo (Sí/No)',
@@ -222,8 +227,8 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
         count_label = f' · {fmt(count)} filas' if count is not None else ''
         primary_keys = int(any(row[6] == 'PRI' for row in table_rows))
         foreign_key_count = len({k['CONSTRAINT_NAME'] for k in metadata['foreign_keys'] if k['TABLE_NAME'] == name})
-        sample = BACKUP_EXAMPLES.get(name)
-        example = sample or ('Tabla vacía en el conteo del VPS' if count == 0 else 'Muestra no publicada')
+        activity = evidence['activities'][name]
+        example = activity['summary']
         overview.append(
             f'<tr><td><a href="#{esc(name)}" data-open-table="{esc(name)}"><code>{esc(name)}</code></a></td>'
             f'<td>{esc(labels.get(tag, tag))}</td><td>{len(table_rows)}</td>'
@@ -261,29 +266,20 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
                    ('Campos PK', pk_fields), ('Campos FK', fk_fields), ('NOT NULL', required_fields)]
         stats = ''.join(f'<div class="kpi"><b>{value}</b><span>{label}</span></div>'
                         for label, value in metrics)
-        records_html = f'<h3>Datos de <code>{esc(name)}</code></h3>'
-        if name in RECORD_SAMPLES and name != 'tb_users':
-            record_columns, records = RECORD_SAMPLES[name]
-            record_header = ''.join(f'<th scope="col">{esc(label)}</th>' for label in record_columns)
-            record_rows = ''.join('<tr>' + ''.join(f'<td>{esc(value)}</td>' for value in record)
-                                  + '</tr>' for record in records)
-            records_html += (
-                '<p class="sample-source">Muestra histórica de tu respaldo <code>bd_test.sql</code>. '
-                'Los datos sensibles aparecen como [Oculto].</p>'
-                '<div class="record-sample">'
-                '<label>Buscar en esta muestra <input type="search"></label>'
-                f'<p role="status">Mostrando {len(records)} de {len(records)} filas de la muestra.</p>'
-                f'<div class="scroll"><table aria-label="Muestra de {esc(name)}">'
-                f'<thead><tr>{record_header}</tr></thead><tbody>{record_rows}</tbody></table></div>'
-                '<div class="sample-pages"><button type="button" data-step="-1">Anterior</button>'
-                '<button type="button" data-step="1">Siguiente</button></div></div>'
-            )
+        records_html = '<h3>Qué se hizo en esta tabla</h3>'
+        records_html += f'<p class="activity-note">{esc(activity["summary"])}</p>'
+        records_html += f'<p class="meta">Comprobación: {esc(activity["source"])}.</p>'
+        affected_cases = [c for c in evidence['cases'] if name in c['tables']]
+        if affected_cases:
+            records_html += '<div class="table-chips">' + ''.join(
+                f'<a href="#caso-{c["id"]}">Ver caso {c["id"]}</a>' for c in affected_cases) + '</div>'
+        if name in evidence['samples']:
+            sample = evidence['samples'][name]
+            records_html += '<h3>Resultados comprobados de Práctica 04</h3>'
+            records_html += f'<p class="sample-source">{len(sample["rows"])} registros o resultados seleccionados de las consultas. El total completo de la tabla aparece en “Filas del VPS”.</p>'
+            records_html += sample_table(name, sample)
         elif count == 0:
-            records_html += '<p>0 filas en el conteo del VPS.</p>'
-        elif name == 'tb_people':
-            records_html += '<p>El conteo del VPS incluye los perfiles. Sus datos personales se mantienen privados.</p>'
-        else:
-            records_html += '<p>No se publica una muestra de registros de esta tabla. Los conteos actuales requieren una medición del VPS.</p>'
+            records_html += '<p class="empty-state">Sin registros en la medición actual del VPS.</p>'
         sections.append(
             f'<details class="table-card" id="{esc(name)}" data-module="{esc(tag)}" '
             f'style="--module:{accents[tag]}"{opened}>'
@@ -322,11 +318,11 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
     updates += '<h3>Resultados de los cinco casos</h3><div class="case-strip">' + ''.join(f'<div><span>Caso {n}</span><strong>{"Canceled" if n == 5 else "Delivered"}</strong><small>Orden {n+1} · P04-240516-C{n}</small></div>' for n in range(1, 6)) + '</div>'
     updates += '<p>El caso 5 requirió inventario temporal en cero, restaurado a 15 unidades. Los resultados de cada caso se documentan en la carpeta de Práctica 04.</p>'
     source = f"{metadata['entorno']} · MySQL {metadata['version']} · Documentación del {metadata['fecha']}"
-    if metadata.get('provenance'):
-        source += '. ' + metadata['provenance']['scope']
+    if snapshot:
+        source = f"Modelo comercial · MySQL {metadata['version']} · Filas verificadas el {snapshot['fecha']} UTC"
     replacements = {
         '__SOURCE__': esc(source),
-        '__TOTALS__': ''.join(f'<div class="kpi"><b>{value}</b><span>{label}</span></div>' for label, value in totals),
+        '__TOTALS__': ''.join(f'<div class="kpi"><b>{fmt(value)}</b><span>{label}</span></div>' for label, value in totals),
         '__MODULES__': ''.join(f'<option value="{esc(tag)}">{esc(labels.get(tag, tag))}</option>' for tag in tags),
         '__INVENTORY__': ''.join(inventory),
         '__TABLES__': '\n'.join(sections),
@@ -336,12 +332,16 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
         '__OVERVIEW__': ''.join(overview),
         '__SIDETABLES__': ''.join(side_groups),
         '__UPDATES__': updates,
+        '__CASES__': cases_html,
+        '__CASEMENU__': cases_menu,
+        '__PURCHASECOUNTS__': counts_summary(snapshot),
+        '__COUNTDATE__': esc(count_date),
     }
     template = Path(__file__).with_name('diccionario_bd_test.html').read_text(encoding='utf-8')
     return re.sub(r'__[A-Z]+__', lambda match: replacements[match.group()], template)
 
 
-def render_atlas(metadata, entities, rows, grouped, views):
+def render_atlas(metadata, entities, rows, grouped, views, snapshot=None):
     fields = {}
     for _, table, column, sql_type, nullable, default, key, _, references, _ in rows:
         fields.setdefault(table, []).append(
@@ -382,10 +382,10 @@ def render_atlas(metadata, entities, rows, grouped, views):
         mermaid.append(f'    {parent} {parent_cardinality}{line}{child_cardinality} {child} : "{label}"')
         relationships.append({'from': child, 'to': parent})
     payload = {
-        'source': f"{metadata['entorno']} · MySQL {metadata['version']} · {metadata['fecha']}. Sin conteos actuales de filas.",
+        'source': f"MySQL {metadata['version']} · Estructura documentada al {metadata['fecha']}" + (f" · Filas del VPS: {snapshot['fecha']} UTC" if snapshot else ''),
         'totals': {'Tablas': len(entities), 'Columnas': len(rows),
                    'Claves foráneas': len(relationships), 'Dominios': len(set(e['tag'] for e in entities))},
-        'tables': [{'id': e['id'], 'tag': e['tag'], 'fields': fields[e['id']]} for e in entities],
+        'tables': [{'id': e['id'], 'tag': e['tag'], 'fields': fields[e['id']], 'count': snapshot['counts'][e['id']] if snapshot else None} for e in entities],
         'relationships': relationships,
         'mermaid': '\n'.join(mermaid),
     }
@@ -393,7 +393,7 @@ def render_atlas(metadata, entities, rows, grouped, views):
     return template.replace('__ATLAS_DATA__', json.dumps(payload, ensure_ascii=False).replace('<', '\\u003c'))
 
 
-def generate(metadata_path, counts_path=None):
+def generate(metadata_path, counts_path=None, dictionary_only=False):
     p = Path(__file__).resolve().parents[1]
     out = p / 'docs'
     out.mkdir(exist_ok=True)
@@ -486,7 +486,7 @@ def generate(metadata_path, counts_path=None):
     dictionary = render_dictionary(d, entities, rows, len(grouped), views, snapshot)
     diagram_entities = entities
     count_note = []
-    if snapshot:
+    if snapshot and not dictionary_only:
         diagram_entities = []
         for entity in entities:
             count = f"{snapshot['counts'][entity['id']]:,}".replace(',', '\u202f')
@@ -521,18 +521,20 @@ def generate(metadata_path, counts_path=None):
         'revision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
     }
     candidate['meta']['title'] = 'bd_test · Modelo actualizado de compras'
-    candidate['cards'][0]['items'].append('Tres columnas nuevas de Práctica 04; sin conteos actuales de filas.')
+    candidate['cards'][0]['items'].append('Tres columnas nuevas de Práctica 04. Consulta los registros y las capturas en el diccionario.')
     diagrams=out/'diagramas';diagrams.mkdir(exist_ok=True)
-    (diagrams/'modelo_validado.erd.json').write_text(json.dumps(candidate,ensure_ascii=False,indent=2),encoding='utf-8')
+    if not dictionary_only:
+        (diagrams/'modelo_validado.erd.json').write_text(json.dumps(candidate,ensure_ascii=False,indent=2),encoding='utf-8')
     (out / 'diccionario_datos.html').write_text(
         dictionary, encoding='utf-8'
     )
-    (out / 'index.html').write_text(render_atlas(d, entities, rows, grouped, views), encoding='utf-8')
+    (out / 'index.html').write_text(render_atlas(d, entities, rows, grouped, views, snapshot), encoding='utf-8')
     print('Diccionario exportado:',len(rows),'columnas; Archify:',len(entities),'recuadros,',len(relationships),'relaciones.')
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('metadatos',type=Path)
     parser.add_argument('--conteos', type=Path)
+    parser.add_argument('--solo-diccionario', action='store_true', help='Conserva los diagramas de Archify ya publicados.')
     args = parser.parse_args()
-    generate(args.metadatos, args.conteos)
+    generate(args.metadatos, args.conteos, args.solo_diccionario)
