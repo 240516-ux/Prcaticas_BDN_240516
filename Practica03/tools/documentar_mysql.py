@@ -4,6 +4,7 @@ import csv
 import html
 import json
 import re
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -145,6 +146,9 @@ FIELD_DESCRIPTIONS = {
     'item_condition': 'Condición registrada para el artículo devuelto.',
     'provider_method_ref': 'Referencia del método en el proveedor de pagos.',
     'label': 'Etiqueta para distinguir el método de pago.',
+    'rejection_reason': 'Motivo del rechazo bancario; NULL cuando no se registra un rechazo.',
+    'payment_channel': 'Canal del pago. Efectivo para los casos Spin y SPEI; Tarjeta para débito y crédito.',
+    'coupon_available': 'Disponibilidad del cupón: 1 disponible, 0 utilizado o reservado; NULL si no aplica.',
     'last_four': 'Últimos cuatro caracteres guardados del identificador del método.',
 }
 
@@ -197,10 +201,9 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
     for row in rows:
         by_table.setdefault(row[1], []).append(row)
     totals = [('Tablas', len(entities)), ('Columnas', len(rows)), ('Claves foráneas', fk_count)]
-    if 'triggers' in metadata:
-        totals += [('Vistas', view_count), ('Triggers', len(metadata['triggers']))]
+    totals += [('Dominios', len(tags))]
     if snapshot:
-        totals = [('Tablas', len(entities)), ('Triggers', len(metadata['triggers'])),
+        totals = [('Tablas', len(entities)), ('Triggers', len(metadata.get('triggers', []))),
                   ('Productos', counts['tb_products']), ('Usuarios', counts['tb_users'])]
     inventory, sections, overview = [], [], []
     trigger_counts = Counter(t['EVENT_OBJECT_TABLE'] for t in metadata.get('triggers', []))
@@ -259,7 +262,7 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
         stats = ''.join(f'<div class="kpi"><b>{value}</b><span>{label}</span></div>'
                         for label, value in metrics)
         records_html = f'<h3>Datos de <code>{esc(name)}</code></h3>'
-        if name in RECORD_SAMPLES:
+        if name in RECORD_SAMPLES and name != 'tb_users':
             record_columns, records = RECORD_SAMPLES[name]
             record_header = ''.join(f'<th scope="col">{esc(label)}</th>' for label in record_columns)
             record_rows = ''.join('<tr>' + ''.join(f'<td>{esc(value)}</td>' for value in record)
@@ -280,7 +283,7 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
         elif name == 'tb_people':
             records_html += '<p>El conteo del VPS incluye los perfiles. Sus datos personales se mantienen privados.</p>'
         else:
-            records_html += '<p>Conteo disponible arriba. Esta tabla no tiene una muestra publicada.</p>'
+            records_html += '<p>No se publica una muestra de registros de esta tabla. Los conteos actuales requieren una medición del VPS.</p>'
         sections.append(
             f'<details class="table-card" id="{esc(name)}" data-module="{esc(tag)}" '
             f'style="--module:{accents[tag]}"{opened}>'
@@ -299,8 +302,30 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
         for key, label in [('indexes', 'Índices'), ('foreign_keys', 'Claves foráneas'),
                            ('checks', 'Restricciones CHECK')]
     )
+    side_groups = []
+    for tag in tags:
+        members = [e for e in entities if e['tag'] == tag]
+        buttons = ''.join(f'<li><button type="button" data-table="{esc(e["id"])}"><code>{esc(e["id"])}</code><small>{len(e["attributes"])} campos</small></button></li>' for e in members)
+        side_groups.append(f'<details class="nav-domain" open><summary>{esc(labels.get(tag, tag))}<span>{len(members)}</span></summary><ul>{buttons}</ul></details>')
+    updated_fields = [
+        ('tb_payment_transaction', 'rejection_reason', 'varchar(255)', 'Motivo de rechazo del sexto pago del caso 2.'),
+        ('tb_payments', 'payment_channel', 'varchar(30)', 'Distingue el instrumento de pago del canal efectivo o tarjeta.'),
+        ('tbd_user_payment_methods', 'coupon_available', 'tinyint(1)', 'Controla el uso y la liberación del cupón del caso 5.'),
+    ]
+    updates = '<div class="change-grid">' + ''.join(
+        f'<a class="change-card" href="#{table}" data-open-table="{table}"><span>CAMPO NUEVO</span><strong><code>{field}</code></strong><small>{table} · {sqltype} · NULL</small><p>{note}</p></a>'
+        for table, field, sqltype, note in updated_fields
+        if any(r[1] == table and r[2] == field for r in rows)) + '</div>'
+    routines = ''.join(f'<tr><td><code>{esc(r["ROUTINE_NAME"])}</code></td><td>{esc(r["ROUTINE_TYPE"])}</td><td>{esc(r.get("SECURITY_TYPE", "No medido"))}</td></tr>' for r in metadata.get('routines', []))
+    updates += '<h3>Procesos de compra</h3><p>AppWeb inicia con <code>user_not_registered</code> y activa <code>buyer</code> al pagar. El caso 5 se cancela sin cobro.</p>'
+    updates += '<div class="scroll"><table><thead><tr><th>Procedimiento</th><th>Tipo</th><th>Seguridad</th></tr></thead><tbody>' + routines + '</tbody></table></div>'
+    updates += '<h3>Resultados de los cinco casos</h3><div class="case-strip">' + ''.join(f'<div><span>Caso {n}</span><strong>{"Canceled" if n == 5 else "Delivered"}</strong><small>Orden {n+1} · P04-240516-C{n}</small></div>' for n in range(1, 6)) + '</div>'
+    updates += '<p>El caso 5 requirió inventario temporal en cero, restaurado a 15 unidades. Los resultados de cada caso se documentan en la carpeta de Práctica 04.</p>'
+    source = f"{metadata['entorno']} · MySQL {metadata['version']} · Documentación del {metadata['fecha']}"
+    if metadata.get('provenance'):
+        source += '. ' + metadata['provenance']['scope']
     replacements = {
-        '__SOURCE__': esc(f"{metadata['entorno']} · MySQL {metadata['version']} · Exportación del {metadata['fecha']}"),
+        '__SOURCE__': esc(source),
         '__TOTALS__': ''.join(f'<div class="kpi"><b>{value}</b><span>{label}</span></div>' for label, value in totals),
         '__MODULES__': ''.join(f'<option value="{esc(tag)}">{esc(labels.get(tag, tag))}</option>' for tag in tags),
         '__INVENTORY__': ''.join(inventory),
@@ -309,6 +334,8 @@ def render_dictionary(metadata, entities, rows, fk_count, view_count, snapshot=N
         '__RESULTS__': results,
         '__RESULTSLINK__': '<a href="#resultados">Resultados del VPS</a>' if snapshot else '',
         '__OVERVIEW__': ''.join(overview),
+        '__SIDETABLES__': ''.join(side_groups),
+        '__UPDATES__': updates,
     }
     template = Path(__file__).with_name('diccionario_bd_test.html').read_text(encoding='utf-8')
     return re.sub(r'__[A-Z]+__', lambda match: replacements[match.group()], template)
@@ -355,10 +382,9 @@ def render_atlas(metadata, entities, rows, grouped, views):
         mermaid.append(f'    {parent} {parent_cardinality}{line}{child_cardinality} {child} : "{label}"')
         relationships.append({'from': child, 'to': parent})
     payload = {
-        'source': f"{metadata['entorno']} · MySQL {metadata['version']} · {metadata['fecha']}",
+        'source': f"{metadata['entorno']} · MySQL {metadata['version']} · {metadata['fecha']}. Sin conteos actuales de filas.",
         'totals': {'Tablas': len(entities), 'Columnas': len(rows),
-                   'Claves foráneas': len(relationships), 'Vistas': views,
-                   'Triggers': len(metadata.get('triggers', []))},
+                   'Claves foráneas': len(relationships), 'Dominios': len(set(e['tag'] for e in entities))},
         'tables': [{'id': e['id'], 'tag': e['tag'], 'fields': fields[e['id']]} for e in entities],
         'relationships': relationships,
         'mermaid': '\n'.join(mermaid),
@@ -482,6 +508,20 @@ def generate(metadata_path, counts_path=None):
                                       *count_note, *self_refs]}]}
     if count_note:
         candidate['meta']['subtitle'] = count_note[0]
+    repo = p.parent
+    metadata_relative = metadata_path.resolve().relative_to(repo).as_posix()
+    # Source ranges point to committed metadata, not private rows or backups.
+    source_lines = metadata_path.read_text(encoding='utf-8-sig').splitlines()
+    for entity in candidate['entities']:
+        hits = [i + 1 for i, line in enumerate(source_lines) if f'"TABLE_NAME": "{entity["id"]}"' in line]
+        if hits:
+            entity['sources'] = [{'path': metadata_relative, 'line': min(hits), 'end_line': min(max(hits) + 11, len(source_lines))}]
+    candidate['meta']['repository'] = {
+        'url': subprocess.check_output(['git', 'remote', 'get-url', 'origin'], cwd=repo, text=True).strip(),
+        'revision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
+    }
+    candidate['meta']['title'] = 'bd_test · Modelo actualizado de compras'
+    candidate['cards'][0]['items'].append('Tres columnas nuevas de Práctica 04; sin conteos actuales de filas.')
     diagrams=out/'diagramas';diagrams.mkdir(exist_ok=True)
     (diagrams/'modelo_validado.erd.json').write_text(json.dumps(candidate,ensure_ascii=False,indent=2),encoding='utf-8')
     (out / 'diccionario_datos.html').write_text(

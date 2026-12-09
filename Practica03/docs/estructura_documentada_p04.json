@@ -1,0 +1,3784 @@
+{
+  "schema": "bd_test",
+  "entorno": "Estructura documentada de bd_test; actualización de Práctica 04",
+  "fecha": "2026-12-09",
+  "version": "8.4.13",
+  "provenance": {
+    "base": "CSV y restricciones del diccionario propio, exportación del VPS del 2026-11-11",
+    "changes": "Tres columnas verificadas durante la ejecución de Práctica 04; migración 01",
+    "scope": "Actualización documental, no una exportación completa nueva del VPS. Conteos actuales de filas no medidos."
+  },
+  "tables": [
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_carts",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_order_cancellations",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_products",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_returns",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_users",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_categories",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_payment_methods_types",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cart_items",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_categories",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_users_providers",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_users_wishlist_products",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    }
+  ],
+  "columns": [
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "seller_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "subtotal",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "decimal(12,2)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0.00",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "shipping_cost",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "decimal(12,2)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0.00",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "fulfillment_status",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "enum('Pending','Accepted','Preparing','Sent','Delivered','Canceled','Returned')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "Pending",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "order_ID",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_carts",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_carts",
+      "COLUMN_NAME": "user_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_carts",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "table_name",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "table_operation",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "enum('Create','Read','Update','Delete')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "db_user",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "operation_description",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "operation_date",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "operation_status",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "record_id",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "record_key",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "actor_roles",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "legacy_product_log_id",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "seller_order_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "reason",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(500)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "cancellation_status",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "enum('Requested','Approved','Rejected','Completed')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "Requested",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "buyer_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "address_ID",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "order_code",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "currency",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "char(3)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "MXN",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "order_status",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "enum('Pending','Paid','Preparing','Sent','Delivered','Canceled','Returned')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "Pending",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "payment_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "provider",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(60)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "transaction_ref",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(150)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "transaction_type",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "enum('Authorization','Capture','Refund','Void')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "amount",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "decimal(12,2)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "transaction_status",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "enum('Pending','Success','Failed')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "Pending",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "rejection_reason",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "order_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "user_payment_method_ID",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "amount",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "decimal(12,2)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "currency",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "char(3)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "MXN",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "payment_status",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "enum('Pending','Authorized','Paid','Failed','Refunded')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "Pending",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "payment_channel",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "varchar(30)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "id",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "user_id",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "first_name",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "last_name",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "second_last_name",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "birth_date",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "gender",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "varchar(30)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "phone",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "varchar(25)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "nationality",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_products",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_products",
+      "COLUMN_NAME": "SKU",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_products",
+      "COLUMN_NAME": "name",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(250)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_products",
+      "COLUMN_NAME": "description",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_products",
+      "COLUMN_NAME": "current_price",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "decimal(10,2)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0.00",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_products",
+      "COLUMN_NAME": "current_stock",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_products",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_products",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_products",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "payment_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "return_ID",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "cancellation_ID",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "amount",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "decimal(12,2)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "reason",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "varchar(500)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "refund_status",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "enum('Pending','Approved','Paid','Rejected')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "Pending",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "seller_order_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "reason",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(500)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "return_status",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "enum('Requested','Approved','Rejected','Received','Completed')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "Requested",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "seller_order_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "address_ID",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "carrier",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "tracking_number",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(150)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "shipment_status",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "enum('Pending','Preparing','Shipped','Delivered','Failed','Returned')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "Pending",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "shipped_at",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "delivered_at",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "user_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "address_label",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "recipient_name",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(150)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "recipient_phone",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(25)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "delivery_instructions",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "varchar(500)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "latitude",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "decimal(10,7)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "longitude",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "decimal(10,7)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "is_default",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_users",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_users",
+      "COLUMN_NAME": "email",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_users",
+      "COLUMN_NAME": "nick",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_users",
+      "COLUMN_NAME": "password",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_users",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_users",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_users",
+      "COLUMN_NAME": "last_login",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tb_users",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_categories",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_categories",
+      "COLUMN_NAME": "name",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_categories",
+      "COLUMN_NAME": "description",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_categories",
+      "COLUMN_NAME": "sup_id_category",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_categories",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_categories",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_categories",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_payment_methods_types",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_payment_methods_types",
+      "COLUMN_NAME": "code",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(30)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_payment_methods_types",
+      "COLUMN_NAME": "description",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_payment_methods_types",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_payment_methods_types",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbc_payment_methods_types",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "address_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "value",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "component_type",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "address_sup_ID",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "cancellation_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "order_item_ID",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "quantity",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "cart_ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "provider_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "product_ID",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "quantity",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "product_ID",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "provider_ID",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "product_name",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "quantity",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "unit_price",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "decimal(12,2)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "subtotal",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "decimal(12,2)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "STORED GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_categories",
+      "COLUMN_NAME": "category_ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_categories",
+      "COLUMN_NAME": "product_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_categories",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_categories",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_categories",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "user_ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "product_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "type_ownership",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "enum('Owner','Reseller','Distributor')",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "avalaible_date",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "return_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "order_item_ID",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "quantity",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "item_condition",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "enum('Unopened','Opened','Damaged','Defective')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "Unopened",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "user_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "payment_method_type_ID",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "provider",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(60)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "provider_method_ref",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "label",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "last_four",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "char(4)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "is_default",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "coupon_available",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_users_wishlist_products",
+      "COLUMN_NAME": "user_ID",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_users_wishlist_products",
+      "COLUMN_NAME": "product_ID",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_users_wishlist_products",
+      "COLUMN_NAME": "status",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bit(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "b'1'",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_users_wishlist_products",
+      "COLUMN_NAME": "creation_date",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "tbd_users_wishlist_products",
+      "COLUMN_NAME": "last_update",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    }
+  ],
+  "indexes": [
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "seller_ID",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "seller_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_seller_orders_order",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "order_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_carts",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_carts_user",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_carts",
+      "COLUMN_NAME": "user_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_logs_legacy_product",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "legacy_product_log_id",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "ix_trace",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "table_name",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "ix_trace",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "record_id",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "ix_trace",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_logs",
+      "COLUMN_NAME": "table_operation",
+      "SEQ_IN_INDEX": 3
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_cancellation_order",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_cancellation_order",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "seller_order_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_cancellation_order",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "seller_order_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_orders_code",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "order_code",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_orders_buyer",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "buyer_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_orders_address",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "address_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_payment_transaction",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "provider",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_payment_transaction",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "transaction_ref",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_transaction_payment",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "payment_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_payments_order",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "order_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_payments_method",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "user_payment_method_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "id",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_people_user",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "user_id",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_products",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "SKU",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_products",
+      "COLUMN_NAME": "SKU",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_refund_payment",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "payment_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_refund_return",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "return_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_refund_cancellation",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "cancellation_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_return_order",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_return_order",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "seller_order_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_return_order",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "seller_order_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_shipment_tracking",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "carrier",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_shipment_tracking",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "tracking_number",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_shipments_order",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "seller_order_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_shipments_address",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "address_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "idx_user_addresses",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "user_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_users",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "email",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_users",
+      "COLUMN_NAME": "email",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "nickname",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tb_users",
+      "COLUMN_NAME": "nick",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbc_categories",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "name",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbc_categories",
+      "COLUMN_NAME": "name",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_superior_category",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbc_categories",
+      "COLUMN_NAME": "sup_id_category",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbc_payment_methods_types",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "code_UNIQUE",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbc_payment_methods_types",
+      "COLUMN_NAME": "code",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_address_component",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "address_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_address_component",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "idx_address_parent",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "address_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "idx_address_parent",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "address_sup_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_cancellation_item",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "cancellation_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_cancellation_item",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "order_item_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_cancellation_parent",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "cancellation_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_cancellation_parent",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_cancellation_item",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "order_item_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_cancellation_item",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "cart_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "provider_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "product_ID",
+      "SEQ_IN_INDEX": 3
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "idx_cart_items_provider_product",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "provider_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "idx_cart_items_provider_product",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "product_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_item_seller_order",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_item_seller_order",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "seller_order_ID",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "product_ID",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "product_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "provider_ID",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "provider_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "idx_order_provider_product",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "provider_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "idx_order_provider_product",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "product_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_products_categories",
+      "COLUMN_NAME": "category_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_products_categories",
+      "COLUMN_NAME": "product_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_product",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_products_categories",
+      "COLUMN_NAME": "product_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "user_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "product_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_products2",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "product_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_return_item",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "return_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_return_item",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "order_item_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_return_parent",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "return_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_return_parent",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_return_item",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "order_item_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_return_item",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_provider_method",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "provider",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "uk_provider_method",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "provider_method_ref",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "idx_user_ID",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "user_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "idx_payment_method_type_ID",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "payment_method_type_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_users_wishlist_products",
+      "COLUMN_NAME": "user_ID",
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "PRIMARY",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 0,
+      "TABLE_NAME": "tbd_users_wishlist_products",
+      "COLUMN_NAME": "product_ID",
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "SUB_PART": null,
+      "INDEX_NAME": "fk_products3",
+      "INDEX_TYPE": "BTREE",
+      "NON_UNIQUE": 1,
+      "TABLE_NAME": "tbd_users_wishlist_products",
+      "COLUMN_NAME": "product_ID",
+      "SEQ_IN_INDEX": 1
+    }
+  ],
+  "foreign_keys": [
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "order_ID",
+      "CONSTRAINT_NAME": "fk_seller_orders_order",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_orders",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_buyer_orders",
+      "COLUMN_NAME": "seller_ID",
+      "CONSTRAINT_NAME": "tb_buyer_orders_ibfk_1",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_users",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_carts",
+      "COLUMN_NAME": "user_ID",
+      "CONSTRAINT_NAME": "fk_carts_user",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_users",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_order_cancellations",
+      "COLUMN_NAME": "seller_order_ID",
+      "CONSTRAINT_NAME": "fk_cancellation_order",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_buyer_orders",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "address_ID",
+      "CONSTRAINT_NAME": "fk_orders_address",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_user_addresses",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_orders",
+      "COLUMN_NAME": "buyer_ID",
+      "CONSTRAINT_NAME": "fk_orders_buyer",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_users",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_payment_transaction",
+      "COLUMN_NAME": "payment_ID",
+      "CONSTRAINT_NAME": "fk_transaction_payment",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_payments",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "user_payment_method_ID",
+      "CONSTRAINT_NAME": "fk_payments_method",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tbd_user_payment_methods",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_payments",
+      "COLUMN_NAME": "order_ID",
+      "CONSTRAINT_NAME": "fk_payments_order",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_orders",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_people",
+      "COLUMN_NAME": "user_id",
+      "CONSTRAINT_NAME": "fk_people_user",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_users",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "cancellation_ID",
+      "CONSTRAINT_NAME": "fk_refund_cancellation",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_order_cancellations",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "payment_ID",
+      "CONSTRAINT_NAME": "fk_refund_payment",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_payments",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_refunds",
+      "COLUMN_NAME": "return_ID",
+      "CONSTRAINT_NAME": "fk_refund_return",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_returns",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_returns",
+      "COLUMN_NAME": "seller_order_ID",
+      "CONSTRAINT_NAME": "fk_return_order",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_buyer_orders",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "address_ID",
+      "CONSTRAINT_NAME": "fk_shipments_address",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_user_addresses",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_shipments",
+      "COLUMN_NAME": "seller_order_ID",
+      "CONSTRAINT_NAME": "fk_shipments_order",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_buyer_orders",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tb_user_addresses",
+      "COLUMN_NAME": "user_ID",
+      "CONSTRAINT_NAME": "fk_addresses_users",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_users",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbc_categories",
+      "COLUMN_NAME": "sup_id_category",
+      "CONSTRAINT_NAME": "fk_superior_category",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tbc_categories",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "address_ID",
+      "CONSTRAINT_NAME": "fk_component_address",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_user_addresses",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "address_ID",
+      "CONSTRAINT_NAME": "fk_component_parent",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tbd_address_components",
+      "REFERENCED_COLUMN_NAME": "address_ID"
+    },
+    {
+      "TABLE_NAME": "tbd_address_components",
+      "COLUMN_NAME": "address_sup_ID",
+      "CONSTRAINT_NAME": "fk_component_parent",
+      "ORDINAL_POSITION": 2,
+      "REFERENCED_TABLE_NAME": "tbd_address_components",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "order_item_ID",
+      "CONSTRAINT_NAME": "fk_cancellation_item",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tbd_order_items",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "CONSTRAINT_NAME": "fk_cancellation_item",
+      "ORDINAL_POSITION": 2,
+      "REFERENCED_TABLE_NAME": "tbd_order_items",
+      "REFERENCED_COLUMN_NAME": "seller_order_ID"
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "cancellation_ID",
+      "CONSTRAINT_NAME": "fk_cancellation_parent",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_order_cancellations",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_cancellation_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "CONSTRAINT_NAME": "fk_cancellation_parent",
+      "ORDINAL_POSITION": 2,
+      "REFERENCED_TABLE_NAME": "tb_order_cancellations",
+      "REFERENCED_COLUMN_NAME": "seller_order_ID"
+    },
+    {
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "cart_ID",
+      "CONSTRAINT_NAME": "fk_cart_items_cart",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_carts",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "provider_ID",
+      "CONSTRAINT_NAME": "fk_cart_items_provider_product",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tbd_products_users_providers",
+      "REFERENCED_COLUMN_NAME": "user_ID"
+    },
+    {
+      "TABLE_NAME": "tbd_cart_items",
+      "COLUMN_NAME": "product_ID",
+      "CONSTRAINT_NAME": "fk_cart_items_provider_product",
+      "ORDINAL_POSITION": 2,
+      "REFERENCED_TABLE_NAME": "tbd_products_users_providers",
+      "REFERENCED_COLUMN_NAME": "product_ID"
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "provider_ID",
+      "CONSTRAINT_NAME": "fk_order_provider_product",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tbd_products_users_providers",
+      "REFERENCED_COLUMN_NAME": "user_ID"
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "product_ID",
+      "CONSTRAINT_NAME": "fk_order_provider_product",
+      "ORDINAL_POSITION": 2,
+      "REFERENCED_TABLE_NAME": "tbd_products_users_providers",
+      "REFERENCED_COLUMN_NAME": "product_ID"
+    },
+    {
+      "TABLE_NAME": "tbd_order_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "CONSTRAINT_NAME": "tbd_order_items_ibfk_1",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_buyer_orders",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_products_categories",
+      "COLUMN_NAME": "category_ID",
+      "CONSTRAINT_NAME": "fk_category",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tbc_categories",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_products_categories",
+      "COLUMN_NAME": "product_ID",
+      "CONSTRAINT_NAME": "fk_product",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_products",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "product_ID",
+      "CONSTRAINT_NAME": "fk_products2",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_products",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_products_users_providers",
+      "COLUMN_NAME": "user_ID",
+      "CONSTRAINT_NAME": "fk_user1",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_users",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "order_item_ID",
+      "CONSTRAINT_NAME": "fk_return_item",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tbd_order_items",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "CONSTRAINT_NAME": "fk_return_item",
+      "ORDINAL_POSITION": 2,
+      "REFERENCED_TABLE_NAME": "tbd_order_items",
+      "REFERENCED_COLUMN_NAME": "seller_order_ID"
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "return_ID",
+      "CONSTRAINT_NAME": "fk_return_parent",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_returns",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_return_items",
+      "COLUMN_NAME": "seller_order_ID",
+      "CONSTRAINT_NAME": "fk_return_parent",
+      "ORDINAL_POSITION": 2,
+      "REFERENCED_TABLE_NAME": "tb_returns",
+      "REFERENCED_COLUMN_NAME": "seller_order_ID"
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "payment_method_type_ID",
+      "CONSTRAINT_NAME": "fk_user_payment_methods_type",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tbc_payment_methods_types",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_user_payment_methods",
+      "COLUMN_NAME": "user_ID",
+      "CONSTRAINT_NAME": "fk_user_payment_methods_user",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_users",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_users_wishlist_products",
+      "COLUMN_NAME": "product_ID",
+      "CONSTRAINT_NAME": "fk_products3",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_products",
+      "REFERENCED_COLUMN_NAME": "ID"
+    },
+    {
+      "TABLE_NAME": "tbd_users_wishlist_products",
+      "COLUMN_NAME": "user_ID",
+      "CONSTRAINT_NAME": "fk_user2",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tb_users",
+      "REFERENCED_COLUMN_NAME": "ID"
+    }
+  ],
+  "checks": [
+    {
+      "CHECK_CLAUSE": "(`subtotal` >= 0)",
+      "CONSTRAINT_NAME": "tb_buyer_orders_chk_1"
+    },
+    {
+      "CHECK_CLAUSE": "(`shipping_cost` >= 0)",
+      "CONSTRAINT_NAME": "tb_buyer_orders_chk_2"
+    },
+    {
+      "CHECK_CLAUSE": "(`amount` > 0)",
+      "CONSTRAINT_NAME": "chk_transaction_amount"
+    },
+    {
+      "CHECK_CLAUSE": "(`amount` > 0)",
+      "CONSTRAINT_NAME": "chk_payment_amount"
+    },
+    {
+      "CHECK_CLAUSE": "(`amount` > 0)",
+      "CONSTRAINT_NAME": "chk_refund_amount"
+    },
+    {
+      "CHECK_CLAUSE": "((`return_ID` is null) or (`cancellation_ID` is null))",
+      "CONSTRAINT_NAME": "chk_refund_origin"
+    },
+    {
+      "CHECK_CLAUSE": "((`delivered_at` is null) or ((`shipped_at` is not null) and (`delivered_at` >= `shipped_at`)))",
+      "CONSTRAINT_NAME": "chk_shipment_dates"
+    },
+    {
+      "CHECK_CLAUSE": "(((`latitude` is null) and (`longitude` is null)) or ((`latitude` is not null) and (`longitude` is not null)))",
+      "CONSTRAINT_NAME": "chk_coordinates"
+    },
+    {
+      "CHECK_CLAUSE": "(`latitude` between -(90) and 90)",
+      "CONSTRAINT_NAME": "chk_latitude"
+    },
+    {
+      "CHECK_CLAUSE": "(`longitude` between -(180) and 180)",
+      "CONSTRAINT_NAME": "chk_longitude"
+    },
+    {
+      "CHECK_CLAUSE": "(`quantity` > 0)",
+      "CONSTRAINT_NAME": "chk_cancellation_quantity"
+    },
+    {
+      "CHECK_CLAUSE": "(`quantity` > 0)",
+      "CONSTRAINT_NAME": "chk_cart_quantity"
+    },
+    {
+      "CHECK_CLAUSE": "(`quantity` > 0)",
+      "CONSTRAINT_NAME": "tbd_order_items_chk_1"
+    },
+    {
+      "CHECK_CLAUSE": "(`unit_price` >= 0)",
+      "CONSTRAINT_NAME": "tbd_order_items_chk_2"
+    },
+    {
+      "CHECK_CLAUSE": "(`quantity` > 0)",
+      "CONSTRAINT_NAME": "chk_return_quantity"
+    }
+  ],
+  "historical_summary": {
+    "fecha": "2026-11-11",
+    "views": 25,
+    "triggers": 72
+  },
+  "routines": [
+    {
+      "ROUTINE_NAME": "p04_preparar_compra",
+      "ROUTINE_TYPE": "PROCEDURE",
+      "SECURITY_TYPE": "INVOKER"
+    },
+    {
+      "ROUTINE_NAME": "p04_finalizar_compra",
+      "ROUTINE_TYPE": "PROCEDURE",
+      "SECURITY_TYPE": "INVOKER"
+    }
+  ]
+}

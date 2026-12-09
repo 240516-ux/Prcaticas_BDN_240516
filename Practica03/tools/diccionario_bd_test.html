@@ -40,19 +40,26 @@ a{color:var(--accent);text-underline-offset:.2em}header{background:#0d1612;borde
   .table-card:hover{background:#1a2b22}
   @keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 }
+
+/* Panel izquierdo y lectura adaptable */
+html{scroll-padding-top:1rem}.dictionary-layout{grid-template-columns:280px minmax(0,1fr);gap:1.25rem}.sidebar{grid-column:1;grid-row:1;top:1rem;padding:1rem}.dictionary-content{grid-column:2;grid-row:1}.eyebrow{font-size:.72rem;font-weight:750;letter-spacing:.12em;color:var(--accent);margin:.1rem 0 .4rem}.sidebar h2{font-size:1.05rem}.sidebar nav{padding:.4rem 0 .8rem;border-bottom:1px solid var(--line)}.sidebar nav a{font-size:.85rem;color:var(--muted)}.sidebar nav a:hover{color:var(--ink);background:#1a3526}.new-badge{display:inline-block;border:1px solid #3b7055;border-radius:99px;padding:0 .4rem;font-size:.65rem;color:var(--accent)}.nav-table-search{margin-top:1rem}.nav-table-search label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:.35rem}.nav-table-search input{width:100%;font-size:.85rem}.nav-domain{margin:.6rem 0;border-top:1px solid var(--line);padding-top:.5rem}.nav-domain summary{font-size:.85rem;font-weight:650}.nav-domain summary span{float:right;font-size:.7rem;color:var(--muted)}.nav-domain ul{list-style:none;padding:0;margin:.35rem 0}.nav-domain button{display:flex;align-items:center;justify-content:space-between;gap:.3rem;width:100%;border:0;background:transparent;text-align:left;padding:.45rem .4rem;font-size:.73rem}.nav-domain button code{min-width:0}.nav-domain button small{white-space:nowrap;color:var(--muted);font-size:.65rem}.nav-domain button:hover,.nav-domain button[aria-current="true"]{background:#234535;color:var(--accent);box-shadow:inset 2px 0 var(--accent)}.change-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0}.change-card{border:1px solid #355b46;background:#12271c;border-radius:.6rem;padding:.9rem;text-decoration:none;min-width:0}.change-card>span{font-size:.65rem;letter-spacing:.08em}.change-card strong,.change-card small{display:block;margin:.35rem 0}.change-card small{color:var(--muted);overflow-wrap:anywhere}.change-card p{font-size:.8rem}.updates h3{font-size:.95rem;margin:1.2rem 0 .45rem}.case-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;margin:.8rem 0}.case-strip>div{background:#0d1c14;border:1px solid var(--line);border-radius:.5rem;padding:.6rem}.case-strip span,.case-strip strong,.case-strip small{display:block}.case-strip span,.case-strip small{font-size:.72rem;color:var(--muted)}.case-strip strong{color:var(--accent);font-size:.86rem}.case-strip>div:last-child strong{color:#f1d48a}.menu-collapsed{grid-template-columns:minmax(0,1fr)}.menu-collapsed .sidebar{display:none}.menu-collapsed .dictionary-content{grid-column:1}.table-card,.panel{scroll-margin-top:1rem}.hero{padding-bottom:.5rem}#menu-toggle{font-size:.85rem}
+@media(max-width:1100px){.dictionary-layout{grid-template-columns:245px minmax(0,1fr)}.change-grid{grid-template-columns:minmax(0,1fr)}.case-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.dictionary-layout{display:flex;flex-direction:column}.sidebar,.dictionary-content{width:100%}.sidebar{position:static;max-height:70vh}.case-strip{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:.8rem}.hero h1{font-size:2.1rem}.controls input{width:100%}.menu-collapsed .sidebar{display:none}}
+@media print{.sidebar,#menu-toggle,.controls{display:none}.dictionary-layout{display:block}.table-card{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header><div class="bar"><strong><span class="brand"></span>bd_test · Práctica 03</strong></div></header>
+<header><div class="bar"><button type="button" id="menu-toggle" aria-controls="dictionary-nav" aria-expanded="true">☰ Menú</button><strong><span class="brand"></span>bd_test · Prácticas 03 y 04</strong></div></header>
 <main>
 <details class="return-panel" open>
   <summary>Alan Cruz Baltazar regresará</summary>
   <p>en <strong>Avengers: Doomsday</strong></p>
 </details>
 <section class="hero"><h1>Diccionario de datos</h1><p class="author">Alan Cruz Baltazar</p><p>__SOURCE__</p><div class="kpis" aria-label="Totales del esquema">__TOTALS__</div></section>
-<div class="dictionary-layout">
+<div class="dictionary-layout" id="dictionary-layout">
 <div class="dictionary-content">
 __RESULTS__
+<section id="actualizacion" class="panel updates" aria-labelledby="updates-heading"><p class="eyebrow">ACTUALIZACIÓN · PRÁCTICA 04</p><h2 id="updates-heading">Compras, pagos y seguimiento</h2><p>Los campos nuevos complementan el modelo comercial existente; se conservan sus tablas y relaciones.</p>__UPDATES__</section>
 <details class="panel" id="resumen" open><summary>Inventario por tabla</summary>
 <p>Los conteos del VPS incluyen todas las filas almacenadas en la fecha indicada. Las muestras del respaldo propio se identifican por separado.</p>
 <div class="scroll"><table aria-label="Inventario de tablas"><thead><tr><th scope="col">Tabla</th><th scope="col">Módulo</th><th scope="col">Campos</th><th scope="col">Filas del VPS</th><th scope="col">Total PK</th><th scope="col">Total FK</th><th scope="col">Ejemplo del respaldo</th></tr></thead><tbody>__OVERVIEW__</tbody></table></div>
@@ -66,10 +73,10 @@ __RESULTS__
 <div id="tables">__TABLES__</div>
 <section aria-labelledby="restrictions"><h2 id="restrictions">Índices y restricciones</h2>__CONSTRAINTS__</section>
 </div>
-<aside class="sidebar" aria-labelledby="navigation">
-<h2 id="navigation">Navegación</h2>
+<aside class="sidebar" id="dictionary-nav" aria-labelledby="navigation">
+<p class="eyebrow">BD_TEST · EXPLORADOR</p><h2 id="navigation">Tu esquema, a un clic</h2>
 <nav aria-label="Documentación y secciones">
-<a href="#explore" aria-current="page">Diccionario de datos</a>
+<a href="#actualizacion">Novedades de Práctica 04 <span class="new-badge">3 campos</span></a><a href="#explore">Diccionario de datos</a>
 __RESULTSLINK__
 <a href="#resumen">Inventario por tabla</a>
 <a href="index.html">Visor del esquema</a>
@@ -77,10 +84,10 @@ __RESULTSLINK__
 <a href="#restrictions">Índices y restricciones</a>
 <a href="diccionario_datos.csv" download>Descargar CSV</a>
 </nav>
-<details class="inventory"><summary>Columnas por tabla</summary><ul>__INVENTORY__</ul></details>
+<div class="nav-table-search"><label for="nav-search">Ir a una tabla</label><input id="nav-search" type="search" placeholder="Buscar tabla…" autocomplete="off"></div><p class="meta" id="nav-count" role="status"></p><div id="nav-tables">__SIDETABLES__</div>
 </aside>
 </div>
-<footer>Alan Cruz Baltazar · Práctica 03 · Metadatos de bd_test</footer>
+<footer>Alan Cruz Baltazar · Prácticas 03 y 04 · Metadatos de bd_test</footer>
 </main>
 <script>
 for (const sample of document.querySelectorAll('.record-sample')) {
@@ -170,6 +177,29 @@ for (const control of document.querySelectorAll('[data-table], [data-open-table]
   });
 }
 filter();
+const navSearch = document.getElementById('nav-search');
+const navGroups = [...document.querySelectorAll('.nav-domain')];
+navSearch.addEventListener('input', () => {
+  const term = navSearch.value.trim().toLowerCase(); let count = 0;
+  for (const group of navGroups) {
+    let visible = 0;
+    for (const li of group.querySelectorAll('li')) { li.hidden = !li.textContent.toLowerCase().includes(term); if (!li.hidden) visible++; }
+    group.hidden = visible === 0; if (term && visible) group.open = true; count += visible;
+  }
+  document.getElementById('nav-count').textContent = count + ' tablas en el menú';
+});
+navSearch.dispatchEvent(new Event('input'));
+const menuToggle = document.getElementById('menu-toggle');
+menuToggle.addEventListener('click', () => {
+  const collapsed = document.getElementById('dictionary-layout').classList.toggle('menu-collapsed');
+  menuToggle.setAttribute('aria-expanded', String(!collapsed));
+});
+for (const button of document.querySelectorAll('.nav-domain [data-table]')) {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.nav-domain [aria-current]').forEach(b => b.removeAttribute('aria-current'));
+    button.setAttribute('aria-current', 'true');
+  });
+}
 </script>
 </body>
 </html>

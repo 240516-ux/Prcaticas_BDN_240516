@@ -1,0 +1,32 @@
+-- Ejecutar en bd_test del VPS. Solo agregados; sin datos personales.
+SELECT JSON_OBJECT(
+ 'schema','bd_test',
+ 'fecha',UTC_TIMESTAMP(),
+ 'origen','VPS · COUNT(*) · UTC',
+ 'counts',JSON_OBJECT(
+  'tb_buyer_orders',(SELECT COUNT(*) FROM bd_test.`tb_buyer_orders`),
+  'tb_carts',(SELECT COUNT(*) FROM bd_test.`tb_carts`),
+  'tb_logs',(SELECT COUNT(*) FROM bd_test.`tb_logs`),
+  'tb_order_cancellations',(SELECT COUNT(*) FROM bd_test.`tb_order_cancellations`),
+  'tb_orders',(SELECT COUNT(*) FROM bd_test.`tb_orders`),
+  'tb_payment_transaction',(SELECT COUNT(*) FROM bd_test.`tb_payment_transaction`),
+  'tb_payments',(SELECT COUNT(*) FROM bd_test.`tb_payments`),
+  'tb_people',(SELECT COUNT(*) FROM bd_test.`tb_people`),
+  'tb_products',(SELECT COUNT(*) FROM bd_test.`tb_products`),
+  'tb_refunds',(SELECT COUNT(*) FROM bd_test.`tb_refunds`),
+  'tb_returns',(SELECT COUNT(*) FROM bd_test.`tb_returns`),
+  'tb_shipments',(SELECT COUNT(*) FROM bd_test.`tb_shipments`),
+  'tb_user_addresses',(SELECT COUNT(*) FROM bd_test.`tb_user_addresses`),
+  'tb_users',(SELECT COUNT(*) FROM bd_test.`tb_users`),
+  'tbc_categories',(SELECT COUNT(*) FROM bd_test.`tbc_categories`),
+  'tbc_payment_methods_types',(SELECT COUNT(*) FROM bd_test.`tbc_payment_methods_types`),
+  'tbd_address_components',(SELECT COUNT(*) FROM bd_test.`tbd_address_components`),
+  'tbd_cancellation_items',(SELECT COUNT(*) FROM bd_test.`tbd_cancellation_items`),
+  'tbd_cart_items',(SELECT COUNT(*) FROM bd_test.`tbd_cart_items`),
+  'tbd_order_items',(SELECT COUNT(*) FROM bd_test.`tbd_order_items`),
+  'tbd_products_categories',(SELECT COUNT(*) FROM bd_test.`tbd_products_categories`),
+  'tbd_products_users_providers',(SELECT COUNT(*) FROM bd_test.`tbd_products_users_providers`),
+  'tbd_return_items',(SELECT COUNT(*) FROM bd_test.`tbd_return_items`),
+  'tbd_user_payment_methods',(SELECT COUNT(*) FROM bd_test.`tbd_user_payment_methods`),
+  'tbd_users_wishlist_products',(SELECT COUNT(*) FROM bd_test.`tbd_users_wishlist_products`)
+ )) AS conteos_diccionario;
