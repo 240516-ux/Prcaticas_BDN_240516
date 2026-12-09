@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1440,
+    "tables": 25,
+    "fields": 210,
+    "overflow": false,
+    "menuPlacement": true,
+    "fieldSearch": true,
+    "moduleFilter": true,
+    "menuSearch": true,
+    "tableNavigation": true,
+    "collapse": true
+  },
+  {
+    "width": 390,
+    "tables": 25,
+    "fields": 210,
+    "overflow": false,
+    "menuPlacement": true,
+    "fieldSearch": true,
+    "moduleFilter": true,
+    "menuSearch": true,
+    "tableNavigation": true,
+    "collapse": true
+  }
+]

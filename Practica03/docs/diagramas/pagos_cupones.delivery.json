@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8b0c907f-7260-4a01-a043-27dc17991394",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\alanc\\.codex\\worktrees\\integracion-congreso\\Prcaticas_BDN_240516\\.archify\\erd-diccionario-bd-test-20261209-011000\\pagos-cupones.json",
+  "output": "C:\\Users\\alanc\\.codex\\worktrees\\integracion-congreso\\Prcaticas_BDN_240516\\Practica03\\docs\\diagramas\\pagos_cupones.html",
+  "specification": {
+    "sha256": "b7b7813eed5a7c77c76d702a0d22204a2ae169e1b9773400df489cdc6925e979",
+    "bytes": 13161
+  },
+  "artifact": {
+    "sha256": "e7f4d7c9652713a37061ac9abd277944f1005d6c54760ab64a6ae5963816c028",
+    "bytes": 862441
+  }
+}

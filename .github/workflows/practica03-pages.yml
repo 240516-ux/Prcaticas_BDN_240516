@@ -29,6 +29,9 @@ jobs:
           cp Practica03/docs/diccionario_datos.html _site/
           cp Practica03/docs/diccionario_datos.csv _site/
           cp Practica03/docs/diagramas/modelo_validado.html _site/diagramas/
+          cp Practica03/docs/diagramas/pagos_cupones.html _site/diagramas/
+          cp Practica03/docs/conteos_vps_20261113.json _site/
+          cp Practica03/docs/estructura_documentada_p04.json _site/
           mkdir -p _site/CongresoNEXT _site/.archify/timeline-congreso-next-20261207-170612
           cp -r CongresoNEXT/. _site/CongresoNEXT/
           cp .archify/timeline-congreso-next-20261207-170612/congreso-next.html _site/.archify/timeline-congreso-next-20261207-170612/

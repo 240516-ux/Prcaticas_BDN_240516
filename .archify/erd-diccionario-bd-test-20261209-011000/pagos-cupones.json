@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Pagos y cupones · Práctica 04",
+    "locale": "es",
+    "output": "Practica03/docs/diagramas/pagos_cupones.html",
+    "quality_profile": "standard",
+    "views": [
+      {
+        "id": "pagos",
+        "label": "Pagos y transacciones",
+        "focus": [
+          "tb_payments",
+          "tb_payment_transaction",
+          "tbd_user_payment_methods"
+        ],
+        "note": "Tres campos nuevos para canal, rechazo y disponibilidad del cupón."
+      }
+    ],
+    "repository": {
+      "url": "https://github.com/240516-ux/Prcaticas_BDN_240516.git",
+      "revision": "964425aad8af595d61829a979db756962ae276fb"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 45,
+    "gapY": 40,
+    "rowH": 16,
+    "headerH": 28
+  },
+  "entities": [
+    {
+      "id": "tb_users",
+      "label": "tb_users",
+      "tag": "Identidad",
+      "row": 0,
+      "col": 0,
+      "width": 280,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "email",
+          "type": "varchar(80)",
+          "key": "uk"
+        },
+        {
+          "name": "nick",
+          "type": "varchar(100)",
+          "key": "uk"
+        },
+        {
+          "name": "password",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        },
+        {
+          "name": "last_login",
+          "type": "datetime"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 91,
+          "end_line": 2906
+        }
+      ]
+    },
+    {
+      "id": "tb_user_addresses",
+      "label": "tb_user_addresses",
+      "tag": "Identidad",
+      "row": 1,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "references": "tb_users.ID",
+          "key": "fk"
+        },
+        {
+          "name": "address_label",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "recipient_name",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "recipient_phone",
+          "type": "varchar(25)"
+        },
+        {
+          "name": "delivery_instructions",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "latitude",
+          "type": "decimal(10,7)"
+        },
+        {
+          "name": "longitude",
+          "type": "decimal(10,7)"
+        },
+        {
+          "name": "is_default",
+          "type": "tinyint(1)"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 85,
+          "end_line": 3500
+        }
+      ]
+    },
+    {
+      "id": "tb_orders",
+      "label": "tb_orders",
+      "tag": "Pedidos",
+      "row": 0,
+      "col": 1,
+      "width": 689,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "buyer_ID",
+          "type": "int",
+          "references": "tb_users.ID",
+          "key": "fk"
+        },
+        {
+          "name": "address_ID",
+          "type": "bigint unsigned",
+          "references": "tb_user_addresses.ID",
+          "key": "fk"
+        },
+        {
+          "name": "order_code",
+          "type": "varchar(50)",
+          "key": "uk"
+        },
+        {
+          "name": "currency",
+          "type": "char(3)"
+        },
+        {
+          "name": "order_status",
+          "type": "enum('Pending','Paid','Preparing','Sent','Delivered','Canceled','Returned')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 37,
+          "end_line": 3412
+        }
+      ]
+    },
+    {
+      "id": "tbc_payment_methods_types",
+      "label": "tbc_payment_methods_types",
+      "tag": "Pagos",
+      "row": 1,
+      "col": 1,
+      "width": 280,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "code",
+          "type": "varchar(30)",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 103,
+          "end_line": 2951
+        }
+      ]
+    },
+    {
+      "id": "tbd_user_payment_methods",
+      "label": "tbd_user_payment_methods",
+      "tag": "Pagos",
+      "row": 1,
+      "col": 2,
+      "width": 327,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "references": "tb_users.ID",
+          "key": "fk"
+        },
+        {
+          "name": "payment_method_type_ID",
+          "type": "int unsigned",
+          "references": "tbc_payment_methods_types.ID",
+          "key": "fk"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60)",
+          "key": "uk"
+        },
+        {
+          "name": "provider_method_ref",
+          "type": "varchar(255)",
+          "key": "uk"
+        },
+        {
+          "name": "label",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "last_four",
+          "type": "char(4)"
+        },
+        {
+          "name": "is_default",
+          "type": "tinyint(1)"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        },
+        {
+          "name": "coupon_available",
+          "type": "tinyint(1)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 151,
+          "end_line": 3692
+        }
+      ]
+    },
+    {
+      "id": "tb_payments",
+      "label": "tb_payments",
+      "tag": "Pagos",
+      "row": 2,
+      "col": 1,
+      "width": 566,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "order_ID",
+          "type": "bigint unsigned",
+          "references": "tb_orders.ID",
+          "key": "fk"
+        },
+        {
+          "name": "user_payment_method_ID",
+          "type": "bigint unsigned",
+          "references": "tbd_user_payment_methods.ID",
+          "key": "fk"
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "currency",
+          "type": "char(3)"
+        },
+        {
+          "name": "payment_status",
+          "type": "enum('Pending','Authorized','Paid','Failed','Refunded')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        },
+        {
+          "name": "payment_channel",
+          "type": "varchar(30)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 49,
+          "end_line": 3436
+        }
+      ]
+    },
+    {
+      "id": "tb_payment_transaction",
+      "label": "tb_payment_transaction",
+      "tag": "Pagos",
+      "row": 2,
+      "col": 2,
+      "width": 525,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "payment_ID",
+          "type": "bigint unsigned",
+          "references": "tb_payments.ID",
+          "key": "fk"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60)",
+          "key": "uk"
+        },
+        {
+          "name": "transaction_ref",
+          "type": "varchar(150)",
+          "key": "uk"
+        },
+        {
+          "name": "transaction_type",
+          "type": "enum('Authorization','Capture','Refund','Void')"
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "transaction_status",
+          "type": "enum('Pending','Success','Failed')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        },
+        {
+          "name": "rejection_reason",
+          "type": "varchar(255)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 43,
+          "end_line": 3420
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "fk5",
+      "from": "tb_orders",
+      "to": "tb_user_addresses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "fk6",
+      "from": "tb_orders",
+      "to": "tb_users",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "fk7",
+      "from": "tb_payment_transaction",
+      "to": "tb_payments",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "fk8",
+      "from": "tb_payments",
+      "to": "tbd_user_payment_methods",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "fk9",
+      "from": "tb_payments",
+      "to": "tb_orders",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "fk17",
+      "from": "tb_user_addresses",
+      "to": "tb_users",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "fk33",
+      "from": "tbd_user_payment_methods",
+      "to": "tbc_payment_methods_types",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "fk34",
+      "from": "tbd_user_payment_methods",
+      "to": "tb_users",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false,
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cambios de Práctica 04",
+      "items": [
+        "rejection_reason registra el motivo de rechazo.",
+        "payment_channel distingue efectivo y tarjeta.",
+        "coupon_available permite liberar el cupón tras la cancelación.",
+        "Vista enfocada: el diccionario y el MERE completo conservan las 25 tablas."
+      ]
+    }
+  ]
+}

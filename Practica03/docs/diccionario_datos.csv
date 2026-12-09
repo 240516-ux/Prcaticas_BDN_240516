@@ -48,6 +48,7 @@ bd_test,tb_payment_transaction,transaction_status,"enum('Pending','Success','Fai
 bd_test,tb_payment_transaction,status,bit(1),NO,b'1',,,,Indicador de estado del registro.
 bd_test,tb_payment_transaction,creation_date,datetime,NO,CURRENT_TIMESTAMP,,DEFAULT_GENERATED,,Fecha y hora de creación del registro.
 bd_test,tb_payment_transaction,last_update,datetime,YES,,,on update CURRENT_TIMESTAMP,,Fecha y hora de la última actualización.
+bd_test,tb_payment_transaction,rejection_reason,varchar(255),YES,,,,,Motivo del rechazo bancario; NULL cuando no se registra un rechazo.
 bd_test,tb_payments,ID,bigint unsigned,NO,,PRI,auto_increment,,Identificador del registro.
 bd_test,tb_payments,order_ID,bigint unsigned,NO,,MUL,,tb_orders.ID,Vincula este registro con tb_orders.ID.
 bd_test,tb_payments,user_payment_method_ID,bigint unsigned,YES,,MUL,,tbd_user_payment_methods.ID,Vincula este registro con tbd_user_payment_methods.ID.
@@ -57,6 +58,7 @@ bd_test,tb_payments,payment_status,"enum('Pending','Authorized','Paid','Failed',
 bd_test,tb_payments,status,bit(1),NO,b'1',,,,Indicador de estado del registro.
 bd_test,tb_payments,creation_date,datetime,NO,CURRENT_TIMESTAMP,,DEFAULT_GENERATED,,Fecha y hora de creación del registro.
 bd_test,tb_payments,last_update,datetime,YES,,,on update CURRENT_TIMESTAMP,,Fecha y hora de la última actualización.
+bd_test,tb_payments,payment_channel,varchar(30),YES,,,,,Canal del pago. Efectivo para los casos Spin y SPEI; Tarjeta para débito y crédito.
 bd_test,tb_people,id,int,NO,,PRI,auto_increment,,Identificador del registro.
 bd_test,tb_people,user_id,int,NO,,UNI,,tb_users.ID,Vincula este registro con tb_users.ID.
 bd_test,tb_people,first_name,varchar(100),NO,,,,,Nombre de la persona.
@@ -201,6 +203,7 @@ bd_test,tbd_user_payment_methods,is_default,tinyint(1),NO,0,,,,Indica si es la o
 bd_test,tbd_user_payment_methods,status,bit(1),NO,b'1',,,,Indicador de estado del registro.
 bd_test,tbd_user_payment_methods,creation_date,datetime,NO,CURRENT_TIMESTAMP,,DEFAULT_GENERATED,,Fecha y hora de creación del registro.
 bd_test,tbd_user_payment_methods,last_update,datetime,YES,,,on update CURRENT_TIMESTAMP,,Fecha y hora de la última actualización.
+bd_test,tbd_user_payment_methods,coupon_available,tinyint(1),YES,,,,,"Disponibilidad del cupón: 1 disponible, 0 utilizado o reservado; NULL si no aplica."
 bd_test,tbd_users_wishlist_products,user_ID,int,NO,,PRI,,tb_users.ID,Vincula este registro con tb_users.ID.
 bd_test,tbd_users_wishlist_products,product_ID,int unsigned,NO,,PRI,,tb_products.ID,Vincula este registro con tb_products.ID.
 bd_test,tbd_users_wishlist_products,status,bit(1),NO,b'1',,,,Indicador de estado del registro.

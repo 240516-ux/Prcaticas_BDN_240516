@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "erd",
   "meta": {
-    "title": "Modelo de datos de bd_test",
+    "title": "bd_test · Modelo actualizado de compras",
     "locale": "es",
     "output": "Practica03/docs/diagramas/modelo_validado.html",
     "quality_profile": "standard",
@@ -68,7 +68,10 @@
         "note": "Tablas del dominio Posventa."
       }
     ],
-    "subtitle": "Filas por tabla: VPS · COUNT(*) · 2026-11-13."
+    "repository": {
+      "url": "https://github.com/240516-ux/Prcaticas_BDN_240516.git",
+      "revision": "964425aad8af595d61829a979db756962ae276fb"
+    }
   },
   "layout": {
     "mode": "grid",
@@ -78,7 +81,7 @@
   "entities": [
     {
       "id": "tb_users",
-      "label": "tb_users · 7 506 filas",
+      "label": "tb_users",
       "tag": "Identidad",
       "row": 0,
       "col": 0,
@@ -119,11 +122,18 @@
           "name": "status",
           "type": "bit(1)"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 91,
+          "end_line": 2906
+        }
       ]
     },
     {
       "id": "tb_people",
-      "label": "tb_people · 7 500 filas",
+      "label": "tb_people",
       "tag": "Identidad",
       "row": 1,
       "col": 0,
@@ -183,11 +193,18 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 55,
+          "end_line": 3444
+        }
       ]
     },
     {
       "id": "tb_user_addresses",
-      "label": "tb_user_addresses · 0 filas",
+      "label": "tb_user_addresses",
       "tag": "Identidad",
       "row": 2,
       "col": 0,
@@ -244,15 +261,22 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 85,
+          "end_line": 3500
+        }
       ]
     },
     {
       "id": "tbd_address_components",
-      "label": "tbd_address_components · 0 filas",
+      "label": "tbd_address_components",
       "tag": "Identidad",
       "row": 3,
       "col": 0,
-      "width": 304,
+      "width": 294,
       "attributes": [
         {
           "name": "ID",
@@ -294,11 +318,18 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 109,
+          "end_line": 3532
+        }
       ]
     },
     {
       "id": "tb_products",
-      "label": "tb_products · 22 007 filas",
+      "label": "tb_products",
       "tag": "Catalogo",
       "row": 0,
       "col": 1,
@@ -342,11 +373,18 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 61,
+          "end_line": 2744
+        }
       ]
     },
     {
       "id": "tbc_categories",
-      "label": "tbc_categories · 100 filas",
+      "label": "tbc_categories",
       "tag": "Catalogo",
       "row": 1,
       "col": 1,
@@ -384,15 +422,22 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 97,
+          "end_line": 3508
+        }
       ]
     },
     {
       "id": "tbd_products_categories",
-      "label": "tbd_products_categories · 48 713 filas",
+      "label": "tbd_products_categories",
       "tag": "Catalogo",
       "row": 2,
       "col": 1,
-      "width": 352,
+      "width": 280,
       "attributes": [
         {
           "name": "category_ID",
@@ -424,11 +469,18 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 133,
+          "end_line": 3628
+        }
       ]
     },
     {
       "id": "tbd_products_users_providers",
-      "label": "tbd_products_users_providers · 7 000 filas",
+      "label": "tbd_products_users_providers",
       "tag": "Catalogo",
       "row": 3,
       "col": 1,
@@ -472,15 +524,22 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 139,
+          "end_line": 3644
+        }
       ]
     },
     {
       "id": "tbd_users_wishlist_products",
-      "label": "tbd_users_wishlist_products · 0 filas",
+      "label": "tbd_users_wishlist_products",
       "tag": "Catalogo",
       "row": 4,
       "col": 1,
-      "width": 344,
+      "width": 280,
       "attributes": [
         {
           "name": "user_ID",
@@ -512,11 +571,18 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 157,
+          "end_line": 3708
+        }
       ]
     },
     {
       "id": "tb_carts",
-      "label": "tb_carts · 0 filas",
+      "label": "tb_carts",
       "tag": "Carritos",
       "row": 4,
       "col": 0,
@@ -537,11 +603,18 @@
           "name": "creation_date",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 19,
+          "end_line": 3388
+        }
       ]
     },
     {
       "id": "tbd_cart_items",
-      "label": "tbd_cart_items · 0 filas",
+      "label": "tbd_cart_items",
       "tag": "Carritos",
       "row": 5,
       "col": 0,
@@ -582,11 +655,18 @@
           "name": "creation_date",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 121,
+          "end_line": 3588
+        }
       ]
     },
     {
       "id": "tb_orders",
-      "label": "tb_orders · 0 filas",
+      "label": "tb_orders",
       "tag": "Pedidos",
       "row": 0,
       "col": 2,
@@ -634,11 +714,18 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 37,
+          "end_line": 3412
+        }
       ]
     },
     {
       "id": "tb_buyer_orders",
-      "label": "tb_buyer_orders · 0 filas",
+      "label": "tb_buyer_orders",
       "tag": "Pedidos",
       "row": 1,
       "col": 2,
@@ -685,11 +772,18 @@
           "references": "tb_orders.ID",
           "key": "fk"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 13,
+          "end_line": 3380
+        }
       ]
     },
     {
       "id": "tbd_order_items",
-      "label": "tbd_order_items · 0 filas",
+      "label": "tbd_order_items",
       "tag": "Pedidos",
       "row": 2,
       "col": 2,
@@ -741,11 +835,18 @@
           "name": "creation_date",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 127,
+          "end_line": 3612
+        }
       ]
     },
     {
       "id": "tb_shipments",
-      "label": "tb_shipments · 0 filas",
+      "label": "tb_shipments",
       "tag": "Pedidos",
       "row": 3,
       "col": 2,
@@ -802,15 +903,22 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 79,
+          "end_line": 3492
+        }
       ]
     },
     {
       "id": "tbc_payment_methods_types",
-      "label": "tbc_payment_methods_types · 0 filas",
+      "label": "tbc_payment_methods_types",
       "tag": "Pagos",
       "row": 0,
       "col": 3,
-      "width": 328,
+      "width": 280,
       "attributes": [
         {
           "name": "ID",
@@ -838,11 +946,18 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 103,
+          "end_line": 2951
+        }
       ]
     },
     {
       "id": "tbd_user_payment_methods",
-      "label": "tbd_user_payment_methods · 0 filas",
+      "label": "tbd_user_payment_methods",
       "tag": "Pagos",
       "row": 1,
       "col": 3,
@@ -898,12 +1013,23 @@
         {
           "name": "last_update",
           "type": "datetime"
+        },
+        {
+          "name": "coupon_available",
+          "type": "tinyint(1)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 151,
+          "end_line": 3692
         }
       ]
     },
     {
       "id": "tb_payments",
-      "label": "tb_payments · 0 filas",
+      "label": "tb_payments",
       "tag": "Pagos",
       "row": 2,
       "col": 3,
@@ -949,12 +1075,23 @@
         {
           "name": "last_update",
           "type": "datetime"
+        },
+        {
+          "name": "payment_channel",
+          "type": "varchar(30)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 49,
+          "end_line": 3436
         }
       ]
     },
     {
       "id": "tb_payment_transaction",
-      "label": "tb_payment_transaction · 0 filas",
+      "label": "tb_payment_transaction",
       "tag": "Pagos",
       "row": 3,
       "col": 3,
@@ -1004,12 +1141,23 @@
         {
           "name": "last_update",
           "type": "datetime"
+        },
+        {
+          "name": "rejection_reason",
+          "type": "varchar(255)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 43,
+          "end_line": 3420
         }
       ]
     },
     {
       "id": "tb_order_cancellations",
-      "label": "tb_order_cancellations · 0 filas",
+      "label": "tb_order_cancellations",
       "tag": "Posventa",
       "row": 4,
       "col": 2,
@@ -1049,15 +1197,22 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 31,
+          "end_line": 3396
+        }
       ]
     },
     {
       "id": "tbd_cancellation_items",
-      "label": "tbd_cancellation_items · 0 filas",
+      "label": "tbd_cancellation_items",
       "tag": "Posventa",
       "row": 5,
       "col": 2,
-      "width": 304,
+      "width": 301,
       "attributes": [
         {
           "name": "ID",
@@ -1104,11 +1259,18 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 115,
+          "end_line": 3564
+        }
       ]
     },
     {
       "id": "tb_returns",
-      "label": "tb_returns · 0 filas",
+      "label": "tb_returns",
       "tag": "Posventa",
       "row": 6,
       "col": 2,
@@ -1148,11 +1310,18 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 73,
+          "end_line": 3476
+        }
       ]
     },
     {
       "id": "tbd_return_items",
-      "label": "tbd_return_items · 0 filas",
+      "label": "tbd_return_items",
       "tag": "Posventa",
       "row": 7,
       "col": 2,
@@ -1207,11 +1376,18 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 145,
+          "end_line": 3676
+        }
       ]
     },
     {
       "id": "tb_refunds",
-      "label": "tb_refunds · 0 filas",
+      "label": "tb_refunds",
       "tag": "Posventa",
       "row": 8,
       "col": 2,
@@ -1264,11 +1440,18 @@
           "name": "last_update",
           "type": "datetime"
         }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 67,
+          "end_line": 3468
+        }
       ]
     },
     {
       "id": "tb_logs",
-      "label": "tb_logs · 92 846 filas",
+      "label": "tb_logs",
       "tag": "Auditoria",
       "row": 6,
       "col": 0,
@@ -1319,6 +1502,13 @@
           "name": "legacy_product_log_id",
           "type": "int",
           "key": "uk"
+        }
+      ],
+      "sources": [
+        {
+          "path": "Practica03/docs/estructura_documentada_p04.json",
+          "line": 25,
+          "end_line": 2573
         }
       ]
     }
@@ -1696,12 +1886,12 @@
       "dot": "amber",
       "title": "Inventario del esquema",
       "items": [
-        "MySQL del VPS · 2026-11-11",
-        "25 tablas, 207 columnas y 36 claves foráneas, 25 vistas y 72 triggers",
+        "Estructura documentada de bd_test; actualización de Práctica 04 · 2026-12-09",
+        "25 tablas, 210 columnas y 36 claves foráneas",
         "34 relaciones dibujadas y 2 autorreferencias documentadas.",
-        "Filas por tabla: VPS · COUNT(*) · 2026-11-13.",
         "tbc_categories.(sup_id_category) referencia (ID).",
-        "tbd_address_components.(address_ID, address_sup_ID) referencia (address_ID, ID)."
+        "tbd_address_components.(address_ID, address_sup_ID) referencia (address_ID, ID).",
+        "Tres columnas nuevas de Práctica 04; sin conteos actuales de filas."
       ]
     }
   ]
