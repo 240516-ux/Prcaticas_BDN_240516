@@ -55,5 +55,5 @@ ORDER BY TABLE_NAME, CONSTRAINT_NAME, ORDINAL_POSITION;
 
 SHOW GRANTS FOR CURRENT_USER();
 SELECT * FROM information_schema.APPLICABLE_ROLES;
--- TODO: pendiente de definicion. Comprobar AppWeb o AppMobile con
+-- Comprobar la cuenta AppWeb o AppMobile con
 -- user_not_registered al registrarse y buyer al pagar, en la misma conexion.

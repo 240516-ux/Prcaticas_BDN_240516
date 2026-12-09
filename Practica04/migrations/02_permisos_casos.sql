@@ -35,7 +35,8 @@ GRANT SELECT, INSERT ON bd_test.tbd_cancellation_items TO 'buyer';
 GRANT SELECT, INSERT ON bd_test.tb_refunds TO 'buyer';
 
 -- La conexion AppWeb/AppMobile debe tener ambos roles concedidos.
--- TODO: pendiente de definicion. Confirmar cuenta y Host reales antes de asignarlos.
+-- En esta practica utilice AppWeb@localhost con ambos roles concedidos.
+-- Antes de instalar en otra instancia, confirmar la cuenta y el Host.
 -- Estas concesiones son para la cuenta de conexion de la aplicacion.
 -- La seleccion del propietario se realiza en el ejecutor con el user_id de entrada.
 
