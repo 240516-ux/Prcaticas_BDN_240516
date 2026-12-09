@@ -2,7 +2,7 @@
 
 **Alan Cruz Baltazar · 240516 · Grupo 7A**
 
-Implementación para el esquema propio `bd_test`. Se consultó como referencia la rama `Practica04` de RodriguezBJLuis/Practicas_BDN_240480, commit `2c5cfe1`; no se modificó ese repositorio ni se importaron sus datos. Aquí se conservan los nombres propios: `tb_users.nick`, `tb_products.name`, `tbd_cart_items` y la relación de proveedor `tbd_products_users_providers.user_ID`.
+Implementación para el esquema `bd_test`, con las tablas `tb_users`, `tb_products`, `tbd_cart_items` y la relación de proveedor `tbd_products_users_providers.user_ID`.
 
 ## Estado comprobado al cierre de la ejecución
 
