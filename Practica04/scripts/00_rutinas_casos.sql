@@ -1,6 +1,6 @@
 -- Alan Cruz Baltazar, 240516. Modelo propio bd_test, MySQL 8.4.
--- Preparado localmente; pendiente de contrastar con los triggers del VPS.
--- Instalar con alan_admin, fuera de una transaccion de compra.
+-- Ejecutado en el VPS; los triggers de compra revisados registran auditoria.
+-- Instalar con administrador con permisos suficientes, fuera de una compra.
 -- No crea tablas permanentes ni carga usuarios/productos de relleno.
 -- Requiere revision previa, migracion 01 y permisos EXECUTE/temporales.
 -- En Workbench activar Query > Stop Script Execution on Errors.

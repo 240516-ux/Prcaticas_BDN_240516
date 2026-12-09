@@ -1,11 +1,31 @@
--- Caso 5: producto existente con stock entre 0 y 4; pide stock+1 (maximo 5).
--- Cancela por inventario, sin cobro ni envio, y deja reutilizable el mismo cupon.
--- AppWeb/AppMobile; detener ejecucion al primer error. Misma sesion.
--- TODO: pendiente de definicion: user_id propio, domicilio y referencia del cupon simulado.
+-- Caso 5. Parametros ficticios utilizados en la simulacion del VPS.
+-- Las ordenes C1-C5 YA EXISTEN: no volver a ejecutar las compras entregadas.
+-- Para otra ejecucion de laboratorio, cambiar codigo unico y datos de cuenta si aplica.
+-- Detener el script al primer error; las dos llamadas deben usar la misma sesion.
+-- Caso 5 requiere previamente un producto activo con proveedor activo y stock 0-4.
 USE bd_test;
-SET @p04_entrada=NULL; -- Sustituir por JSON_OBJECT(...) con datos propios.
-SET ROLE user_not_registered;
-CALL p04_preparar_compra(5,@p04_entrada);
--- No hay pago en el caso 5: no se activa buyer.
+SET ROLE 'user_not_registered'@'%';
+SET @p04_entrada = JSON_OBJECT(
+  'order_code', 'P04-240516-C5',
+  'user_id', 13,
+  'address', JSON_OBJECT(
+    'label', 'Casa',
+    'recipient_name', 'Usuario de laboratorio 13',
+    'delivery_instructions', 'Domicilio ficticio; sin entrega real',
+    'components', JSON_ARRAY(
+      JSON_OBJECT('type', 'Pais', 'value', 'Mexico'),
+      JSON_OBJECT('type', 'Estado', 'value', 'Puebla'),
+      JSON_OBJECT('type', 'Ciudad', 'value', 'Ciudad de prueba'),
+      JSON_OBJECT('type', 'Calle', 'value', 'Calle ficticia 5'),
+      JSON_OBJECT('type', 'Codigo postal', 'value', '00000')
+    )
+  ),
+  'payment', JSON_OBJECT(
+    'provider', 'P04_240516_SIMULADO',
+    'reference', 'P04-240516-CUPON-C5',
+    'label', 'Cupon ficticio caso 5'
+  )
+);
+CALL p04_preparar_compra(5, @p04_entrada);
 CALL p04_finalizar_compra();
--- Si falla: ROLLBACK; SET @p04_lista=0;
+-- Ante error: ROLLBACK; SET @p04_lista=0;

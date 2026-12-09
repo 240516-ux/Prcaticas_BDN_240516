@@ -27,3 +27,11 @@ La consulta final mostró exactamente los códigos C1–C5 con IDs 2–6: cuatro
 La elección de categoría del caso 3 corresponde a la lógica de la rutina; no se recibió una consulta independiente de categoría en las capturas. Los roles se comprobaron mediante CURRENT_ROLE en sesión; los triggers existentes registran actor pero no guardan el rol activo (actor_roles NULL).
 
 El respaldo privado previo fue comprobado por tamaño y cierre del dump. No se ejecutó una prueba de restauración. No se incluyen credenciales, hashes, ni respaldos de la base de datos en este registro.
+
+## Archivos para entrega y comprobacion
+
+Los scripts `scripts/caso1.sql` a `caso5.sql` contienen parametros ficticios concretos para los cinco escenarios y mantienen los codigos ya ejecutados. Son referencias de la simulacion: no deben repetirse sobre las ordenes existentes. El hash de registro se genera al ejecutar y no es el hash almacenado originalmente. Los textos descriptivos de domicilio se normalizan; los destinatarios, etiquetas, usuarios y referencias ficticias conservan los utilizados.
+
+`queries/cierre_practica04.sql` permite revisar las ordenes existentes, categoria compartida, proveedor, cantidades, tipos de pago y transacciones sin crear compras. La consulta adicional de categoria se incluye para comprobacion; no se afirma haberla ejecutado remotamente.
+
+El catalogo observado antes de las compras tenia 7,506 usuarios y 22,007 productos. Se utilizaron registros existentes; no se agregaron miles de usuarios o productos para aparentar una cantidad distinta. Los estados de atencion se representan con Preparing/Accepted y finalmente Delivered, o Canceled para inventario insuficiente.
