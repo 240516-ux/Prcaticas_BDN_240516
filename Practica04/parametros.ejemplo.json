@@ -1,0 +1,28 @@
+{
+  "_example": true,
+  "_instrucciones": "Completar una copia privada. Usar tipos de pago existentes del VPS. Los campos account/person solo se usan en el caso 1. user_id solo se usa en casos 2 a 5.",
+  "order_code": "COMPLETAR_CODIGO_UNICO",
+  "user_id": null,
+  "account": {
+    "email": "COMPLETAR",
+    "nick": "COMPLETAR",
+    "password_hash": "COMPLETAR_HASH_DE_LA_APLICACION"
+  },
+  "person": {
+    "first_name": "COMPLETAR",
+    "last_name": "COMPLETAR"
+  },
+  "address": {
+    "label": "COMPLETAR",
+    "recipient_name": "COMPLETAR",
+    "delivery_instructions": "COMPLETAR",
+    "components": [{"type": "COMPLETAR", "value": "COMPLETAR"}]
+  },
+  "payment": {
+    "type_code": "COMPLETAR_CODIGO_EXISTENTE",
+    "provider": "COMPLETAR",
+    "reference": "COMPLETAR_CUENTA_SIMULADA_16_DIGITOS_O_CUPON",
+    "label": "COMPLETAR"
+  },
+  "pickup_instructions": "COMPLETAR_PUNTO_RECOLECCION_CASO_4"
+}

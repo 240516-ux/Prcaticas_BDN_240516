@@ -1,0 +1,9 @@
+# Datos de ejecución y respaldos privados
+parametros-caso*.json
+parametros.privados*.json
+backups/
+respaldos/
+evidencias-privadas/
+*.pem
+*.key
+__pycache__/
