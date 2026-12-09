@@ -4,13 +4,15 @@
 
 Implementación para el esquema propio `bd_test`. Se consultó como referencia la rama `Practica04` de RodriguezBJLuis/Practicas_BDN_240480, commit `2c5cfe1`; no se modificó ese repositorio ni se importaron sus datos. Aquí se conservan los nombres propios: `tb_users.nick`, `tb_products.name`, `tbd_cart_items` y la relación de proveedor `tbd_products_users_providers.user_ID`.
 
-## Estado comprobado al 8 de diciembre de 2026
+## Estado comprobado al cierre de la ejecución
 
-- Cinco pruebas unitarias del cliente Python: correctas.
-- Cinco casos SQL ejecutados en una instancia MySQL 8.0.42 aislada, reconstruida a partir de los metadatos propios y productos del CSV del proyecto: correctos. Estos resultados son de laboratorio local, no del VPS.
-- Lectura en Workbench del VPS: 7,506 usuarios y 22,007 productos. Cuenta `alan_admin@%` con privilegios de esquema; la consulta a `mysql.user` fue rechazada con 1142.
-- Los procedimientos `p04%` y los campos `rejection_reason` / `coupon_available` no aparecen en la consulta del VPS.
-- Pendiente: respaldo privado verificado, instalación de cambios, permisos de AppWeb/AppMobile y ejecución de los cinco casos en el VPS. No hay evidencia de compras del VPS publicada en esta carpeta.
+Los cinco casos se ejecutaron manualmente por el alumno en el VPS, en `bd_test`, mediante `AppWeb@localhost`. Los resultados se contrastaron con consultas y capturas compartidas en el chat; el agente no ejecutó las compras remotamente. Véase [el registro de resultados](evidencias/resultados_vps.md).
+
+- Órdenes 2–5: `Delivered`; orden 6: `Canceled` por falta de inventario.
+- Roles `user_not_registered` y `buyer`, procedimientos INVOKER y tres columnas de soporte instalados. El cambio de rol se verificó en la sesión de AppWeb.
+- Respaldo privado previo generado y comprobado por tamaño y cierre del dump; no se probó su restauración ni se publica el archivo.
+- Cinco pruebas unitarias y cinco simulaciones SQL locales previas: correctas. La evidencia local sigue identificada como local y el cliente Python no se utilizó para las compras del VPS.
+- Lectura previa del catálogo: 7,506 usuarios y 22,007 productos; no representa un conteo posterior a las compras.
 
 ## Casos
 

@@ -15,7 +15,7 @@ Ingeniería en Tecnologías de la Información e Innovación Digital
 | 01 | Metodología de evaluación | Criterios y fechas de evaluación. | 5 | Concluida |
 | 02 | [Conexiones remotas a bases de datos SQL](Practica02/) | Cuentas y privilegios de acceso remoto. | 60 | Concluida |
 | 03 | [Manipulación de datos en conexiones remotas](Practica03/) | Relaciones, rutinas y auditoría de `bd_test`. | — | En el VPS, con pruebas pendientes |
-| 04 | [Procesos de simulación de compra](Practica04/) | Cinco casos de compra, pagos, envíos y devoluciones. | — | Preparación local; ejecución en VPS pendiente |
+| 04 | [Procesos de simulación de compra](Practica04/) | Cinco casos de compra, pagos, envíos y devoluciones. | — | Cinco casos ejecutados en VPS; resultados documentados |
 
 ## Diccionario de datos
 
