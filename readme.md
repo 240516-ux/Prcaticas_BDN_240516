@@ -21,10 +21,6 @@ Ingeniería en Tecnologías de la Información e Innovación Digital
 
 [Abrir el diccionario de datos de `bd_test`](https://240516-ux.github.io/Prcaticas_BDN_240516/diccionario_datos.html)
 
-Documenté 25 tablas, 210 columnas y 36 claves foráneas. El diccionario incluye mis capturas y resultados de Práctica 04, con navegación lateral y conteos de las 25 tablas obtenidos en el VPS el 9 de diciembre de 2026 a las 07:14:11 UTC.
-
-[Consultar los resultados de las compras](Practica04/evidencias/resultados_vps.md) · [Consultar los conteos actuales](Practica03/docs/conteos_vps.json)
-
 ## Línea del tiempo · Congreso NEXT 2026
 
 [Abrir la línea del tiempo interactiva](https://240516-ux.github.io/Prcaticas_BDN_240516/CongresoNEXT/)
