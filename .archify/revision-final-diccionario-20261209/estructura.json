@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "fecha_conteos_utc": "2026-12-09 07:14:11.000000",
+  "tables": 25,
+  "columns": 210,
+  "foreign_keys": 36,
+  "rows": 186047,
+  "cases": 5,
+  "checks": [
+    "CSV y metadatos",
+    "MERE completo y vista de pagos",
+    "Explorador y conteos por tabla",
+    "Claves PK/FK y referencias",
+    "Resultados y cobertura de casos"
+  ],
+  "database_scope": "Comparación con las consultas del VPS compartidas el 9 de diciembre; sin nueva extracción completa de metadatos."
+}

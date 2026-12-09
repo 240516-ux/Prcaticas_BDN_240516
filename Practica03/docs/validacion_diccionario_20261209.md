@@ -27,3 +27,9 @@ El MERE completo también está actualizado y pasó la validación estructural y
 Conservé el generador y su plantilla para regenerar el diccionario. No modifiqué la base de datos durante esta actualización. Las mediciones y las capturas corresponden a mi base `bd_test` y a mis órdenes C1–C5.
 
 La consulta de categoría del caso 3 devolvió category_ID = 1 y productos = 3. Esta comprobación también se refleja en los resultados publicados.
+
+## Revisión final de consistencia
+
+Se contrastaron los nombres y los tipos de las 210 columnas entre metadatos documentados, CSV, MERE y explorador. Se revisaron las claves y referencias, la cobertura de los 25 conteos y los resultados de los cinco casos. Las listas de tablas de cada caso incluyen tanto las consultas al catálogo y usuarios como las escrituras de compra y su auditoría; no indican que se hayan insertado registros nuevos en todos esos catálogos.
+
+El alcance del contraste con el servidor es la medición COUNT(*) del 9 de diciembre a las 07:14:11 UTC y las consultas de compra y categoría ejecutadas en el VPS. No se realizó una conexión nueva para extraer nuevamente todos los metadatos del servidor. El diccionario es documentación publicada de esos resultados, no una consulta en tiempo real.

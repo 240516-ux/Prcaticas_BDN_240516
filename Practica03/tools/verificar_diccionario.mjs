@@ -20,7 +20,7 @@ try{
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  for(const width of [1440,390]){
   await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
-  const loaded=browser.cdp.waitFor('Page.loadEventFired',session);await send('Page.navigate',{url:pathToFileURL(path.join(root,'Practica03/docs/diccionario_datos.html')).href});await loaded;
+  const loaded=browser.cdp.waitFor('Page.loadEventFired',session);await send('Page.navigate',{url:process.env.DICTIONARY_URL||pathToFileURL(path.join(root,'Practica03/docs/diccionario_datos.html')).href});await loaded;
   const checks=await evaluate(`(async()=>{
    const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],input=(id,v)=>{q(id).value=v;q(id).dispatchEvent(new Event('input',{bubbles:true}))};
    const images=qa('.evidence-card img');for(const img of images)img.loading='eager';await Promise.all(images.map(img=>img.decode()));

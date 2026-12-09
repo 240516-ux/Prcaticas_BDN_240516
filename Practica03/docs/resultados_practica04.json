@@ -21,10 +21,19 @@
       ],
       "tables": [
         "tb_users",
-        "tb_people",
+        "tb_products",
+        "tbd_products_users_providers",
         "tb_carts",
         "tbd_cart_items",
         "tb_orders",
+        "tb_buyer_orders",
+        "tbd_order_items",
+        "tb_user_addresses",
+        "tbd_address_components",
+        "tbc_payment_methods_types",
+        "tbd_user_payment_methods",
+        "tb_logs",
+        "tb_people",
         "tb_payments",
         "tb_payment_transaction",
         "tb_shipments"
@@ -53,14 +62,24 @@
         "Envíos originales y reemplazo Delivered."
       ],
       "tables": [
+        "tb_users",
+        "tb_products",
+        "tbd_products_users_providers",
         "tb_carts",
         "tbd_cart_items",
         "tb_orders",
+        "tb_buyer_orders",
+        "tbd_order_items",
+        "tb_user_addresses",
+        "tbd_address_components",
+        "tbc_payment_methods_types",
+        "tbd_user_payment_methods",
+        "tb_logs",
         "tb_payments",
         "tb_payment_transaction",
+        "tb_shipments",
         "tb_returns",
-        "tbd_return_items",
-        "tb_shipments"
+        "tbd_return_items"
       ],
       "evidence": [
         {
@@ -90,9 +109,23 @@
         "Reembolso de $100.00 Paid y entrega del pedido restante."
       ],
       "tables": [
+        "tb_users",
+        "tb_products",
+        "tbd_products_users_providers",
+        "tb_carts",
+        "tbd_cart_items",
         "tb_orders",
+        "tb_buyer_orders",
         "tbd_order_items",
+        "tb_user_addresses",
+        "tbd_address_components",
+        "tbc_payment_methods_types",
+        "tbd_user_payment_methods",
+        "tb_logs",
+        "tbc_categories",
+        "tbd_products_categories",
         "tb_payments",
+        "tb_payment_transaction",
         "tb_order_cancellations",
         "tbd_cancellation_items",
         "tb_refunds",
@@ -122,11 +155,21 @@
         "Envío P04-240516-C4-S1 Delivered."
       ],
       "tables": [
+        "tb_users",
+        "tb_products",
+        "tbd_products_users_providers",
+        "tb_carts",
+        "tbd_cart_items",
+        "tb_orders",
         "tb_buyer_orders",
         "tbd_order_items",
-        "tb_payments",
-        "tbd_user_payment_methods",
         "tb_user_addresses",
+        "tbd_address_components",
+        "tbc_payment_methods_types",
+        "tbd_user_payment_methods",
+        "tb_logs",
+        "tb_payments",
+        "tb_payment_transaction",
         "tb_shipments"
       ],
       "evidence": [
@@ -153,11 +196,21 @@
         "Inventario del producto 16514 restaurado y comprobado en 15."
       ],
       "tables": [
+        "tb_users",
+        "tb_products",
+        "tbd_products_users_providers",
+        "tb_carts",
+        "tbd_cart_items",
         "tb_orders",
-        "tb_order_cancellations",
-        "tbd_cancellation_items",
+        "tb_buyer_orders",
+        "tbd_order_items",
+        "tb_user_addresses",
+        "tbd_address_components",
+        "tbc_payment_methods_types",
         "tbd_user_payment_methods",
-        "tb_products"
+        "tb_logs",
+        "tb_order_cancellations",
+        "tbd_cancellation_items"
       ],
       "evidence": [
         {

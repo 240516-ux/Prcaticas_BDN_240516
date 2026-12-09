@@ -6,7 +6,7 @@
   "provenance": {
     "base": "CSV y restricciones del diccionario propio, exportación del VPS del 2026-11-11",
     "changes": "Tres columnas verificadas durante la ejecución de Práctica 04; migración 01",
-    "scope": "Actualización documental, no una exportación completa nueva del VPS. Conteos actuales de filas no medidos."
+    "scope": "Estructura documental basada en la exportación propia y los cambios verificados de Práctica 04. Los conteos completos del VPS del 2026-12-09 07:14:11 UTC se conservan en conteos_vps.json; no es una nueva exportación completa de metadatos."
   },
   "tables": [
     {
