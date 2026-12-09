@@ -1,0 +1,56 @@
+{
+  "autor": "Alan Cruz Baltazar",
+  "matricula": "240516",
+  "entorno": "MySQL local aislado; NO VPS",
+  "version": "8.0.42",
+  "fecha_utc": "2026-12-09T00:14:56.100290+00:00",
+  "origen": "Metadatos propios y selección del CSV del proyecto; usuarios/asociaciones solo de prueba",
+  "casos": [
+    {
+      "order_code": "P04-VALIDADO-C1",
+      "order_status": "Delivered",
+      "productos": 5,
+      "pagos_cobrados": 1,
+      "pagos_fallidos": 0,
+      "envios": 1,
+      "reembolso": "0.00"
+    },
+    {
+      "order_code": "P04-VALIDADO-C2",
+      "order_status": "Delivered",
+      "productos": 10,
+      "pagos_cobrados": 5,
+      "pagos_fallidos": 1,
+      "envios": 2,
+      "reembolso": "0.00"
+    },
+    {
+      "order_code": "P04-VALIDADO-C3",
+      "order_status": "Delivered",
+      "productos": 3,
+      "pagos_cobrados": 1,
+      "pagos_fallidos": 0,
+      "envios": 1,
+      "reembolso": "4309.90"
+    },
+    {
+      "order_code": "P04-VALIDADO-C4",
+      "order_status": "Delivered",
+      "productos": 3,
+      "pagos_cobrados": 1,
+      "pagos_fallidos": 0,
+      "envios": 1,
+      "reembolso": "0.00"
+    },
+    {
+      "order_code": "P04-VALIDADO-C5",
+      "order_status": "Canceled",
+      "productos": 1,
+      "pagos_cobrados": 0,
+      "pagos_fallidos": 0,
+      "envios": 0,
+      "reembolso": "0.00"
+    }
+  ],
+  "unitarias": "5/5; dobles de prueba, sin servidor"
+}
